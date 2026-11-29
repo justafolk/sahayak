@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import type Database from 'better-sqlite3';
+import { consoleBus } from './consoleBus.js';
 import { detectLanguage, type LangDetectionResult, type SupportedLang } from './lang.js';
 import { maskPii, type PiiMaskResult } from './pii.js';
 import type { TraceBus } from './trace.js';
@@ -609,6 +610,23 @@ export class AgentTools {
          VALUES (?, ?, 'open', ?, ?, NULL, ?)`,
       )
       .run(caseId, sessionId, urgency, JSON.stringify(brief), now);
+
+    consoleBus.emit('case_created', {
+      id: caseId,
+      sessionId,
+      status: 'open',
+      urgency,
+      assignedAgent: null,
+      createdAt: now,
+      companySlug: brief.companySlug,
+      companyName: brief.companyName,
+      channel: brief.channel,
+      lang: brief.lang,
+      product: brief.product,
+      summary: brief.summary,
+      sentiment: brief.sentiment,
+      brief,
+    });
 
     this.traceBus.emit({
       sessionId,
