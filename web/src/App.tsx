@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ShellHeader } from './components/ShellHeader';
 import { Call } from './pages/Call';
+import { DevPhotos } from './pages/DevPhotos';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 import { useAppStore } from './store/appStore';
 
@@ -22,6 +23,7 @@ export function App() {
         <Routes>
           <Route path="/" element={<Navigate to="/call" replace />} />
           <Route path="/call" element={<Call />} />
+          <Route path="/dev/photos" element={<DevPhotos />} />
           <Route
             path="/whatsapp"
             element={

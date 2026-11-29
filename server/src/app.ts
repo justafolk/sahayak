@@ -6,6 +6,7 @@ import type Database from 'better-sqlite3';
 import { TraceBus } from './agent/trace.js';
 import { getRuntimeStatus } from './config/status.js';
 import { createCompaniesRouter } from './routes/companies.js';
+import { createDemoRouter } from './routes/demo.js';
 import { createTraceRouter } from './routes/trace.js';
 import { createTurnRouter } from './routes/turn.js';
 
@@ -37,11 +38,17 @@ export function createApp(db: Database.Database, webDistDir?: string): AppContex
   app.use('/api/companies', createCompaniesRouter(db));
   app.use('/api/trace', createTraceRouter(traceBus));
   app.use('/api', createTurnRouter(db, traceBus));
+  app.use('/api', createDemoRouter(db));
+
+  const demoAssetsDir = path.resolve(__dirname, '..', '..', '..', 'demo-assets');
+  if (fs.existsSync(demoAssetsDir)) {
+    app.use('/demo-assets', express.static(demoAssetsDir));
+  }
 
   const resolvedDist = webDistDir ?? path.resolve(__dirname, '..', '..', '..', 'web', 'dist');
   if (fs.existsSync(resolvedDist)) {
     app.use(express.static(resolvedDist));
-    app.get(/^(?!\/api\/).*/, (_req, res) => {
+    app.get(/^(?!\/api\/|\/demo-assets\/).*/, (_req, res) => {
       res.sendFile(path.join(resolvedDist, 'index.html'));
     });
   }

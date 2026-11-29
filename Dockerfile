@@ -32,6 +32,8 @@ COPY --from=builder /app/server/package.json ./server/
 COPY --from=builder /app/server/node_modules ./server/node_modules
 COPY --from=builder /app/server/dist ./server/dist
 COPY --from=builder /app/server/src/db/schema.sql ./server/dist/db/schema.sql
+COPY --from=builder /app/server/src/agent/scripts ./server/dist/agent/scripts
+COPY --from=builder /app/demo-assets ./demo-assets
 COPY --from=builder /app/web/dist ./web/dist
 
 EXPOSE 3000
