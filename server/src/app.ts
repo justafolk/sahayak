@@ -7,6 +7,7 @@ import { TraceBus } from './agent/trace.js';
 import { getRuntimeStatus } from './config/status.js';
 import { createCompaniesRouter } from './routes/companies.js';
 import { createTraceRouter } from './routes/trace.js';
+import { createTurnRouter } from './routes/turn.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -35,6 +36,7 @@ export function createApp(db: Database.Database, webDistDir?: string): AppContex
 
   app.use('/api/companies', createCompaniesRouter(db));
   app.use('/api/trace', createTraceRouter(traceBus));
+  app.use('/api', createTurnRouter(db, traceBus));
 
   const resolvedDist = webDistDir ?? path.resolve(__dirname, '..', '..', '..', 'web', 'dist');
   if (fs.existsSync(resolvedDist)) {

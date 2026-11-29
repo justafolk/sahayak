@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ShellHeader } from './components/ShellHeader';
+import { Call } from './pages/Call';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 import { useAppStore } from './store/appStore';
 
@@ -20,16 +21,7 @@ export function App() {
         <ShellHeader />
         <Routes>
           <Route path="/" element={<Navigate to="/call" replace />} />
-          <Route
-            path="/call"
-            element={
-              <PlaceholderPage
-                title="Customer Voice Call"
-                description="Voice call surface with live captions, barge-in, camera capture, and docked Glass Box."
-                milestone="M1 Shell · Next: M2 Agent Engine & Voice"
-              />
-            }
-          />
+          <Route path="/call" element={<Call />} />
           <Route
             path="/whatsapp"
             element={
