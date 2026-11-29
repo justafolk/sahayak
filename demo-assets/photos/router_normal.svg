@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180" role="img" aria-label="HX-200 front panel with all operational LEDs green">
+  <defs>
+    <radialGradient id="greenGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#22c55e" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="320" height="180" fill="#ecfdf5" />
+  <rect x="16" y="30" width="288" height="124" rx="12" fill="#0f172a" stroke="#14532d" stroke-width="2" />
+  <rect x="24" y="38" width="272" height="108" rx="8" fill="#1e293b" />
+  <text x="38" y="60" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">NetBridge HX-200</text>
+  <rect x="210" y="47" width="74" height="18" rx="4" fill="#166534" />
+  <text x="247" y="59" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="700" fill="#dcfce7">ONLINE</text>
+  <circle cx="52" cy="122" r="20" fill="url(#greenGlow)" />
+  <circle cx="92" cy="122" r="20" fill="url(#greenGlow)" />
+  <circle cx="252" cy="122" r="20" fill="url(#greenGlow)" />
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="8" font-weight="600" text-anchor="middle" fill="#cbd5e1">
+    <text x="52" y="102" fill="#86efac">POWER</text>
+    <circle cx="52" cy="122" r="9" fill="#22c55e" stroke="#14532d" stroke-width="1.5" />
+
+    <text x="92" y="102" fill="#86efac">PON</text>
+    <circle cx="92" cy="122" r="9" fill="#22c55e" stroke="#14532d" stroke-width="1.5" />
+
+    <text x="132" y="102">LOS</text>
+    <circle cx="132" cy="122" r="9" fill="#334155" stroke="#475569" stroke-width="1.5" />
+
+    <text x="172" y="102" fill="#86efac">LAN</text>
+    <circle cx="172" cy="122" r="9" fill="#22c55e" stroke="#14532d" stroke-width="1.5" />
+
+    <text x="212" y="102" fill="#86efac">WIFI</text>
+    <circle cx="212" cy="122" r="9" fill="#22c55e" stroke="#14532d" stroke-width="1.5" />
+
+    <text x="252" y="102" fill="#86efac">INTERNET</text>
+    <circle cx="252" cy="122" r="9" fill="#22c55e" stroke="#14532d" stroke-width="1.5" />
+  </g>
+</svg>

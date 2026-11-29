@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180" role="img" aria-label="Television screen showing DTH No Signal error">
+  <rect width="320" height="180" fill="#1e293b" />
+  <!-- TV Screen -->
+  <rect x="20" y="14" width="280" height="148" rx="6" fill="#0f172a" stroke="#475569" stroke-width="3" />
+  <!-- OSD Banner aligned with bbox [60, 60, 180, 80] -->
+  <rect x="60" y="60" width="180" height="80" rx="6" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.5" />
+  <polygon points="150,70 162,92 138,92" fill="#facc15" />
+  <text x="150" y="89" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="800" fill="#0f172a">!</text>
+  <text x="150" y="112" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff">NO SIGNAL</text>
+  <text x="150" y="128" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8" fill="#dbeafe">Check Dish Cable / LNB (104)</text>
+  <rect x="134" y="164" width="52" height="8" rx="2" fill="#334155" />
+</svg>

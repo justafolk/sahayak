@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180" role="img" aria-label="HX-200 front panel with LOS LED steady red">
+  <defs>
+    <radialGradient id="losGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="320" height="180" fill="#1e293b" />
+  <rect x="0" y="140" width="320" height="40" fill="#090d16" />
+  <!-- Bright alert header strip -->
+  <rect x="16" y="14" width="288" height="22" rx="4" fill="#dc2626" />
+  <text x="160" y="29" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff">OPTICAL LOSS OF SIGNAL (LOS)</text>
+  <!-- Router chassis -->
+  <rect x="16" y="42" width="288" height="114" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" />
+  <rect x="24" y="50" width="272" height="98" rx="8" fill="#0f172a" />
+  <text x="282" y="68" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#f8fafc">NetBridge HX-200</text>
+  <!-- Glow on LOS LED -->
+  <circle cx="132" cy="122" r="34" fill="url(#losGlow)" />
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="8" font-weight="600" text-anchor="middle" fill="#cbd5e1">
+    <text x="52" y="102">POWER</text>
+    <circle cx="52" cy="122" r="9" fill="#22c55e" stroke="#14532d" stroke-width="1.5" />
+
+    <text x="92" y="102">PON</text>
+    <circle cx="92" cy="122" r="9" fill="#334155" stroke="#475569" stroke-width="1.5" />
+
+    <text x="132" y="102" fill="#fca5a5">LOS</text>
+    <circle cx="132" cy="122" r="9" fill="#ef4444" stroke="#991b1b" stroke-width="1.5" />
+
+    <text x="172" y="102">LAN</text>
+    <circle cx="172" cy="122" r="9" fill="#22c55e" stroke="#14532d" stroke-width="1.5" />
+
+    <text x="212" y="102">WIFI</text>
+    <circle cx="212" cy="122" r="9" fill="#22c55e" stroke="#14532d" stroke-width="1.5" />
+
+    <text x="252" y="102">INTERNET</text>
+    <circle cx="252" cy="122" r="9" fill="#334155" stroke="#475569" stroke-width="1.5" />
+  </g>
+</svg>

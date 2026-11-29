@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180" role="img" aria-label="HX-200 router bottom label showing Model HX-200">
+  <rect width="320" height="180" fill="#0f172a" />
+  <rect x="16" y="16" width="288" height="148" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2" />
+  <!-- Sticker label aligned with bbox [40, 40, 220, 90] -->
+  <rect x="40" y="40" width="220" height="90" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="40" y="40" width="220" height="20" rx="3" fill="#0f766e" />
+  <text x="50" y="54" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff">NETBRIDGE COMMUNICATIONS</text>
+  <text x="50" y="76" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#0f172a">MODEL: HX-200</text>
+  <text x="50" y="92" font-family="ui-monospace, monospace" font-size="9" fill="#334155">S/N: NB-HX200-88412</text>
+  <text x="50" y="104" font-family="ui-monospace, monospace" font-size="9" fill="#334155">MAC: A4:2B:8C:19:4F:02</text>
+  <!-- Geometric barcode -->
+  <g fill="#0f172a" transform="translate(50, 110)">
+    <rect x="0" y="0" width="3" height="14" />
+    <rect x="5" y="0" width="1" height="14" />
+    <rect x="8" y="0" width="4" height="14" />
+    <rect x="14" y="0" width="2" height="14" />
+    <rect x="18" y="0" width="1" height="14" />
+    <rect x="22" y="0" width="3" height="14" />
+    <rect x="27" y="0" width="2" height="14" />
+    <rect x="31" y="0" width="4" height="14" />
+    <rect x="38" y="0" width="1" height="14" />
+    <rect x="42" y="0" width="3" height="14" />
+    <rect x="48" y="0" width="2" height="14" />
+    <rect x="52" y="0" width="4" height="14" />
+    <rect x="59" y="0" width="2" height="14" />
+    <rect x="64" y="0" width="3" height="14" />
+    <rect x="70" y="0" width="1" height="14" />
+    <rect x="74" y="0" width="4" height="14" />
+  </g>
+  <rect x="268" y="54" width="24" height="62" rx="4" fill="#334155" />
+  <circle cx="280" cy="70" r="4" fill="#0f172a" />
+  <circle cx="280" cy="100" r="4" fill="#0f172a" />
+</svg>
