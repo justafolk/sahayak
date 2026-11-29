@@ -1,4 +1,4 @@
-FROM node:20-slim AS builder
+FROM node:26-slim AS builder
 
 RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ && rm -rf /var/lib/apt/lists/*
 RUN corepack enable && corepack prepare pnpm@10.33.2 --activate
@@ -16,7 +16,7 @@ COPY web ./web
 
 RUN pnpm --filter @sahayak/web build && pnpm --filter @sahayak/server build
 
-FROM node:20-slim AS runtime
+FROM node:26-slim AS runtime
 
 WORKDIR /app
 
