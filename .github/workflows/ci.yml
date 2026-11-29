@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+jobs:
+  deterministic-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        continue-on-error: true
+        run: pnpm run lint
+
+      - name: Type check
+        continue-on-error: true
+        run: pnpm run type-check
+
+      - name: Tests
+        continue-on-error: true
+        run: pnpm run test
+
+      - name: Security scan (Semgrep)
+        continue-on-error: true
+        run: pnpm run semgrep
+
+      - name: Dependency audit
+        continue-on-error: true
+        run: pnpm run audit
+
+      - name: Build verification
+        continue-on-error: true
+        run: pnpm run build
+
+  apm-drift-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install APM CLI
+        run: curl -sSL https://aka.ms/apm-unix | sh
+
+      - name: Check APM deployed files are in sync
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          apm install
+          PATHS=".github/"
+          if [ -d ".claude/" ]; then
+            PATHS="$PATHS .claude/"
+          fi
+          if [ -d ".opencode/" ]; then
+            PATHS="$PATHS .opencode/"
+          fi
+          if [ -n "$(git status --porcelain -- $PATHS)" ]; then
+            echo "APM deployed files are out of date. Run 'apm install' and commit the changes."
+            git status --porcelain -- $PATHS
+            exit 1
+          fi

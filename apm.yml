@@ -1,0 +1,20 @@
+name: sahayak
+version: 1.0.0
+description: APM project for sahayak
+author: justafolk
+targets:
+  - opencode
+  - cursor
+  - copilot
+  - codex
+  - antigravity
+
+dependencies:
+  apm:
+    - vercel-labs/agent-skills/skills/react-best-practices
+    - vercel-labs/agent-skills/skills/web-design-guidelines
+    - github/awesome-copilot/skills/webapp-testing
+  mcp:
+    - microsoft/playwright-mcp
+includes: auto
+scripts: {}

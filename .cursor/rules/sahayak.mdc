@@ -1,0 +1,35 @@
+---
+description: Sahayak workspace conventions, validation commands, OpenSpec workflow, and safety boundaries
+globs: ["**/*"]
+alwaysApply: true
+---
+
+# Sahayak — Cursor Rules
+
+## Validation and Build Commands
+
+Deterministic checks run in **advisory mode**:
+
+- Unified validation: `pnpm run validate`
+- Individual checks: `pnpm run lint`, `pnpm run type-check`, `pnpm run test`, `pnpm run build`, `pnpm run semgrep`, `pnpm run audit`
+
+## Coding Conventions and Constraints
+
+- Use `pnpm` for all workspace package management (`server/` and `web/`).
+- TypeScript `"strict": true` is enabled in `tsconfig.json`.
+- ESLint (`eslint.config.mjs`) enforces TypeScript, SonarJS, unused-imports, React, React Hooks, and `jsx-a11y` rules at `warn` severity.
+- Keyless default: core flows (`ScriptedBrain`, demo photos, Web Speech API) must work without `.env` or `OPENROUTER_API_KEY`. Never hardcode model IDs.
+- Grounding: every substantive agent response must cite a `kb_card_id`.
+
+## Routing to Docs, Specs, and Skills
+
+- Read `AGENTS.md` and `docs/workflow-overview.md` first.
+- Architecture: `docs/architecture/overview.md`, `docs/architecture/data-model.md`.
+- Validation: `docs/validation/local-validation-workflow.md`.
+- Change Planning: use OpenSpec (`openspec/changes/`) via `/openspec-propose`, `/opsx-new`, `/opsx-apply`, `/opsx-verify`, `/opsx-archive`.
+
+## Safety Boundaries
+
+- Never commit secrets, `.env` files, or `*.db` files.
+- Always mask PII (`mask_pii`) before persisting or rendering transcripts/briefs.
+- Never suggest risky hardware actions (opening routers, inspecting fibre cables); use `refuse_risky_step` and escalate.

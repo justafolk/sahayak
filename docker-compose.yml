@@ -1,0 +1,17 @@
+services:
+  sahayak:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+      - LLM_MODEL=${LLM_MODEL:-}
+      - LLM_VISION_MODEL=${LLM_VISION_MODEL:-}
+      - OPENROUTER_BASE_URL=${OPENROUTER_BASE_URL:-https://openrouter.ai/api/v1}
+      - PORT=3000
+      - DB_PATH=/app/data/sahayak.db
+    volumes:
+      - sahayak_data:/app/data
+
+volumes:
+  sahayak_data:

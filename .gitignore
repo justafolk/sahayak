@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.vite/
+.env
+.env.local
+.env.*.local
+*.log
+*.swp
+*.db
+*.db-shm
+*.db-wal
+data/
+apm_modules/

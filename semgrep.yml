@@ -1,0 +1,7 @@
+rules:
+  - id: sahayak-no-hardcoded-openrouter-key
+    patterns:
+      - pattern: '"sk-or-v1-..."'
+    message: Do not hardcode OpenRouter API keys in source code.
+    languages: [typescript, javascript]
+    severity: WARNING

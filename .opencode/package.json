@@ -1,0 +1,7 @@
+{
+  "name": "sahayak-opencode-plugins",
+  "private": true,
+  "dependencies": {
+    "@opencode-ai/plugin": "latest"
+  }
+}
