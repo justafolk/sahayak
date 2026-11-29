@@ -1,0 +1,420 @@
+{
+  "greeting_ask_model": {
+    "en": {
+      "display": "Hello, I'm Sahayak from {{company}}. I can help with that. Please tell me your router model or show me a photo of the label.",
+      "tts": "Hello, I'm Sahayak from {{company}}. I can help with that. Please tell me your router model or show me a photo of the label.",
+      "translation_en": "Hello, I'm Sahayak from {{company}}. I can help with that. Please tell me your router model or show me a photo of the label."
+    },
+    "hi": {
+      "display": "जी, मैं {{company}} का सहायक बोल रहा हूँ। बताइए, क्या दिक्कत है? कृपया अपने राउटर का मॉडल बताएं या लेबल का फोटो दिखाएं।",
+      "tts": "जी, मैं {{company}} का सहायक बोल रहा हूँ। बताइए, क्या दिक्कत है? कृपया अपने राउटर का मॉडल बताएं या लेबल का फोटो दिखाएं।",
+      "translation_en": "Hello, I'm Sahayak from {{company}}. Please tell me your router model or show a photo of the label."
+    },
+    "hi_latin": {
+      "display": "Ji, main {{company}} ka Sahayak bol raha hoon. Aapke router ka model bataiye, ya uske label ka photo dikhaiye.",
+      "tts": "Ji, main {{company}} ka Sahayak bol raha hoon. Aapke router ka model bataiye, ya uske label ka photo dikhaiye.",
+      "translation_en": "Hello, I'm Sahayak from {{company}}. Please tell me your router model or show a photo of the label."
+    },
+    "mr": {
+      "display": "नमस्कार, मी {{company}} चा सहायक बोलत आहे. तुमच्या राउटरचं मॉडेल सांगा, किंवा त्यावरच्या लेबलचा फोटो दाखवा.",
+      "tts": "नमस्कार, मी {{company}} चा सहायक बोलत आहे. तुमच्या राउटरचं मॉडेल सांगा, किंवा त्यावरच्या लेबलचा फोटो दाखवा.",
+      "translation_en": "Hello, I'm Sahayak from {{company}}. Please tell me your router model or show a photo of the label."
+    }
+  },
+  "capture_instructions": {
+    "en": {
+      "display": "Got it, {{model}}. Hold the phone 20 cm from the router. Keep all the lights in the frame and stay steady.",
+      "tts": "Got it, {{model}}. Hold the phone 20 cm from the router. Keep all the lights in the frame and stay steady.",
+      "translation_en": "Got it, {{model}}. Hold the phone 20 cm from the router. Keep all the lights in the frame and stay steady."
+    },
+    "hi": {
+      "display": "ठीक है, {{model}}। फोन को राउटर से 20 सेंटीमीटर दूर रखें। सभी लाइट्स फ्रेम में रखें और स्थिर रहें।",
+      "tts": "ठीक है, {{model}}। फोन को राउटर से 20 सेंटीमीटर दूर रखें। सभी लाइट्स फ्रेम में रखें और स्थिर रहें।",
+      "translation_en": "Got it, {{model}}. Hold the phone 20 cm from the router. Keep all the lights in the frame and stay steady."
+    },
+    "hi_latin": {
+      "display": "Theek hai, {{model}}. Phone ko router se 20 cm door rakhein. Saari lights frame mein rakhein aur steady rahein.",
+      "tts": "Theek hai, {{model}}. Phone ko router se 20 cm door rakhein. Saari lights frame mein rakhein aur steady rahein.",
+      "translation_en": "Got it, {{model}}. Hold the phone 20 cm from the router. Keep all the lights in the frame and stay steady."
+    },
+    "mr": {
+      "display": "ठीक आहे, {{model}}. फोन राउटरपासून २० सें.मी. अंतरावर धरा. सगळे दिवे फ्रेममध्ये ठेवा आणि ५ सेकंद स्थिर राहा.",
+      "tts": "ठीक आहे, {{model}}. फोन राउटरपासून २० सें.मी. अंतरावर धरा. सगळे दिवे फ्रेममध्ये ठेवा आणि ५ सेकंद स्थिर राहा.",
+      "translation_en": "Got it, {{model}}. Hold the phone 20 cm from the router. Keep all the lights in the frame and stay steady."
+    }
+  },
+  "vision_confirm_internet_red": {
+    "en": {
+      "display": "I see the INTERNET light is red and PON is steady green. Is that right?",
+      "tts": "I see the INTERNET light is red and PON is steady green. Is that right?",
+      "translation_en": "I see the INTERNET light is red and PON is steady green. Is that right?"
+    },
+    "hi": {
+      "display": "मुझे INTERNET वाली लाइट लाल दिख रही है और PON हरी है। क्या यह सही है?",
+      "tts": "मुझे INTERNET वाली लाइट लाल दिख रही है और PON हरी है। क्या यह सही है?",
+      "translation_en": "I see the INTERNET light is red and PON is steady green. Is that right?"
+    },
+    "hi_latin": {
+      "display": "Mujhe INTERNET wali light laal dikh rahi hai aur PON hari hai. Kya yeh sahi hai?",
+      "tts": "Mujhe INTERNET wali light laal dikh rahi hai aur PON hari hai. Kya yeh sahi hai?",
+      "translation_en": "I see the INTERNET light is red and PON is steady green. Is that right?"
+    },
+    "mr": {
+      "display": "मला INTERNET दिवा लाल आणि PON हिरवा दिसतोय. बरोबर आहे का?",
+      "tts": "मला INTERNET दिवा लाल आणि PON हिरवा दिसतोय. बरोबर आहे का?",
+      "translation_en": "I see the INTERNET light is red and PON is steady green. Is that right?"
+    }
+  },
+  "vision_confirm_los_red": {
+    "en": {
+      "display": "I see the LOS light is steady red. Is that right?",
+      "tts": "I see the LOS light is steady red. Is that right?",
+      "translation_en": "I see the LOS light is steady red. Is that right?"
+    },
+    "hi": {
+      "display": "मुझे LOS लाइट लगातार लाल दिख रही है। क्या यह सही है?",
+      "tts": "मुझे LOS लाइट लगातार लाल दिख रही है। क्या यह सही है?",
+      "translation_en": "I see the LOS light is steady red. Is that right?"
+    },
+    "hi_latin": {
+      "display": "Mujhe LOS light lagaataar laal dikh rahi hai. Kya yeh sahi hai?",
+      "tts": "Mujhe LOS light lagaataar laal dikh rahi hai. Kya yeh sahi hai?",
+      "translation_en": "I see the LOS light is steady red. Is that right?"
+    },
+    "mr": {
+      "display": "मला LOS दिवा लाल आणि स्थिर दिसतोय. बरोबर आहे का?",
+      "tts": "मला LOS दिवा लाल आणि स्थिर दिसतोय. बरोबर आहे का?",
+      "translation_en": "I see the LOS light is steady red. Is that right?"
+    }
+  },
+  "vision_confirm_generic": {
+    "en": {
+      "display": "{{summary}} Is that right?",
+      "tts": "{{summary}} Is that right?",
+      "translation_en": "{{summary}} Is that right?"
+    },
+    "hi": {
+      "display": "{{summary}} क्या यह सही है?",
+      "tts": "{{summary}} क्या यह सही है?",
+      "translation_en": "{{summary}} Is that right?"
+    },
+    "hi_latin": {
+      "display": "{{summary}} Kya yeh sahi hai?",
+      "tts": "{{summary}} Kya yeh sahi hai?",
+      "translation_en": "{{summary}} Is that right?"
+    },
+    "mr": {
+      "display": "{{summary}} बरोबर आहे का?",
+      "tts": "{{summary}} बरोबर आहे का?",
+      "translation_en": "{{summary}} Is that right?"
+    }
+  },
+  "blurry_retake": {
+    "en": {
+      "display": "The photo is too blurry to read the lights. Turn on a room light, hold steady 20 cm away, and take it again.",
+      "tts": "The photo is too blurry to read the lights. Turn on a room light, hold steady 20 cm away, and take it again.",
+      "translation_en": "The photo is too blurry to read the lights. Turn on a room light, hold steady 20 cm away, and take it again."
+    },
+    "hi": {
+      "display": "तस्वीर धुंधली है, लाइट्स साफ नहीं दिख रही हैं। कमरे की लाइट जलाएं, फोन को 20 सेंटीमीटर दूर स्थिर रखकर दोबारा फोटो लें।",
+      "tts": "तस्वीर धुंधली है, लाइट्स साफ नहीं दिख रही हैं। कमरे की लाइट जलाएं, फोन को 20 सेंटीमीटर दूर स्थिर रखकर दोबारा फोटो लें।",
+      "translation_en": "The photo is too blurry to read the lights. Turn on a room light and retake."
+    },
+    "hi_latin": {
+      "display": "Photo dhundhli hai, lights saaf nahi dikh rahi. Kamre ki light jalayein, phone 20 cm door steady rakhkar dobara photo lein.",
+      "tts": "Photo dhundhli hai, lights saaf nahi dikh rahi. Kamre ki light jalayein, phone 20 cm door steady rakhkar dobara photo lein.",
+      "translation_en": "The photo is too blurry to read the lights. Turn on a room light and retake."
+    },
+    "mr": {
+      "display": "फोटो अस्पष्ट आहे, दिवे स्पष्ट दिसत नाहीत. खोलीचा दिवा लावा, फोन २० सें.मी. अंतरावर स्थिर धरून पुन्हा फोटो घ्या.",
+      "tts": "फोटो अस्पष्ट आहे, दिवे स्पष्ट दिसत नाहीत. खोलीचा दिवा लावा, फोन २० सें.मी. अंतरावर स्थिर धरून पुन्हा फोटो घ्या.",
+      "translation_en": "The photo is too blurry to read the lights. Turn on a room light and retake."
+    }
+  },
+  "step_prompt": {
+    "en": {
+      "display": "Step {{num}} of {{total}}: {{step}} Tell me when it's done.",
+      "tts": "Step {{num}} of {{total}}: {{step}} Tell me when it's done.",
+      "translation_en": "Step {{num}} of {{total}}: {{step}} Tell me when it's done."
+    },
+    "hi": {
+      "display": "स्टेप {{num}}/{{total}}: {{step}} हो जाए तो बताइए।",
+      "tts": "स्टेप {{num}}/{{total}}: {{step}} हो जाए तो बताइए।",
+      "translation_en": "Step {{num}} of {{total}}: {{step}}"
+    },
+    "hi_latin": {
+      "display": "Step {{num}}/{{total}}: {{step}} Ho jaaye toh bataiye.",
+      "tts": "Step {{num}}/{{total}}: {{step}} Ho jaaye toh bataiye.",
+      "translation_en": "Step {{num}} of {{total}}: {{step}}"
+    },
+    "mr": {
+      "display": "पायरी {{num}}/{{total}}: {{step}} झाल्यावर सांगा.",
+      "tts": "पायरी {{num}}/{{total}}: {{step}} झाल्यावर सांगा.",
+      "translation_en": "Step {{num}} of {{total}}: {{step}}"
+    }
+  },
+  "verify_working": {
+    "en": {
+      "display": "Is your issue resolved now?",
+      "tts": "Is your issue resolved now?",
+      "translation_en": "Is your issue resolved now?"
+    },
+    "hi": {
+      "display": "क्या अब आपका इंटरनेट ठीक से चल रहा है?",
+      "tts": "क्या अब आपका इंटरनेट ठीक से चल रहा है?",
+      "translation_en": "Is your internet working properly now?"
+    },
+    "hi_latin": {
+      "display": "Kya ab aapka internet theek se chal raha hai?",
+      "tts": "Kya ab aapka internet theek se chal raha hai?",
+      "translation_en": "Is your internet working properly now?"
+    },
+    "mr": {
+      "display": "आता तुमची समस्या सुटली आहे का?",
+      "tts": "आता तुमची समस्या सुटली आहे का?",
+      "translation_en": "Is your issue resolved now?"
+    }
+  },
+  "solved_summary": {
+    "en": {
+      "display": "Glad it's working! I've logged this as resolved. Reach out anytime if you need help again.",
+      "tts": "Glad it's working! I've logged this as resolved. Reach out anytime if you need help again.",
+      "translation_en": "Glad it's working! I've logged this as resolved. Reach out anytime if you need help again."
+    },
+    "hi": {
+      "display": "बढ़िया! आपका कनेक्शन ठीक हो गया है। मैंने यह कॉल सॉल्व्ड के रूप में सेव कर ली है।",
+      "tts": "बढ़िया! आपका कनेक्शन ठीक हो गया है। मैंने यह कॉल सॉल्व्ड के रूप में सेव कर ली है।",
+      "translation_en": "Great! Your connection is working now. I've logged this call as resolved."
+    },
+    "hi_latin": {
+      "display": "Badhiya! Aapka connection ab chal raha hai. Maine yeh call solved mark kar di hai.",
+      "tts": "Badhiya! Aapka connection ab chal raha hai. Maine yeh call solved mark kar di hai.",
+      "translation_en": "Great! Your connection is working now. I've logged this call as resolved."
+    },
+    "mr": {
+      "display": "छान! तुमची समस्या सुटली आहे. मी हा कॉल सोडवला म्हणून नोंदवला आहे.",
+      "tts": "छान! तुमची समस्या सुटली आहे. मी हा कॉल सोडवला म्हणून नोंदवला आहे.",
+      "translation_en": "Great! Your issue is resolved. I've logged this call as solved."
+    }
+  },
+  "escalate_fibre": {
+    "en": {
+      "display": "This is a fibre cable fault and cannot be fixed safely over a call. I am escalating your case to a technician with all details.",
+      "tts": "This is a fibre cable fault and cannot be fixed safely over a call. I am escalating your case to a technician with all details.",
+      "translation_en": "This is a fibre cable fault and cannot be fixed safely over a call. Escalating to a technician with all details."
+    },
+    "hi": {
+      "display": "यह फाइबर केबल की खराबी है और इसे कॉल पर सुरक्षित रूप से ठीक नहीं किया जा सकता। मैं आपकी केस सभी जानकारी के साथ टेक्नीशियन को भेज रहा हूँ।",
+      "tts": "यह फाइबर केबल की खराबी है और इसे कॉल पर सुरक्षित रूप से ठीक नहीं किया जा सकता। मैं आपकी केस सभी जानकारी के साथ टेक्नीशियन को भेज रहा हूँ।",
+      "translation_en": "This is a fibre cable fault and cannot be fixed safely over a call. Escalating to a technician with all details."
+    },
+    "hi_latin": {
+      "display": "Yeh fibre cable ki kharaabi hai aur ise call par safely theek nahi kiya ja sakta. Main aapki case saari details ke saath technician ko bhej raha hoon.",
+      "tts": "Yeh fibre cable ki kharaabi hai aur ise call par safely theek nahi kiya ja sakta. Main aapki case saari details ke saath technician ko bhej raha hoon.",
+      "translation_en": "This is a fibre cable fault and cannot be fixed safely over a call. Escalating to a technician with all details."
+    },
+    "mr": {
+      "display": "हे फायबर केबलचं काम आहे आणि ते मी सुरक्षितपणे सांगू शकत नाही. मी तुमची केस तंत्रज्ञांकडे पाठवत आहे. त्यांना सगळी माहिती दिली आहे, तुम्हाला पुन्हा काही सांगावं लागणार नाही.",
+      "tts": "हे फायबर केबलचं काम आहे आणि ते मी सुरक्षितपणे सांगू शकत नाही. मी तुमची केस तंत्रज्ञांकडे पाठवत आहे. त्यांना सगळी माहिती दिली आहे, तुम्हाला पुन्हा काही सांगावं लागणार नाही.",
+      "translation_en": "This is a fibre cable issue and I cannot guide you safely over the call. I am escalating your case to a technician with all details."
+    }
+  },
+  "escalate_human": {
+    "en": {
+      "display": "I'm connecting you to a human agent right away. I've shared our conversation and details so you won't need to repeat yourself.",
+      "tts": "I'm connecting you to a human agent right away. I've shared our conversation and details so you won't need to repeat yourself.",
+      "translation_en": "Connecting you to a human agent right away with full conversation details."
+    },
+    "hi": {
+      "display": "मैं आपको अभी हमारे एजेंट से जोड़ रहा हूँ। मैंने सारी जानकारी साझा कर दी है, आपको दोबारा कुछ नहीं बताना होगा।",
+      "tts": "मैं आपको अभी हमारे एजेंट से जोड़ रहा हूँ। मैंने सारी जानकारी साझा कर दी है, आपको दोबारा कुछ नहीं बताना होगा।",
+      "translation_en": "Connecting you to a human agent right away with full conversation details."
+    },
+    "hi_latin": {
+      "display": "Main aapko abhi ek human agent se connect kar raha hoon. Maine saari details share kar di hain, aapko dobara nahi batana padega.",
+      "tts": "Main aapko abhi ek human agent se connect kar raha hoon. Maine saari details share kar di hain, aapko dobara nahi batana padega.",
+      "translation_en": "Connecting you to a human agent right away with full conversation details."
+    },
+    "mr": {
+      "display": "मी तुम्हाला लगेच आमच्या प्रतिनिधीशी जोडत आहे. मी सगळी माहिती पुढे पाठवली आहे, तुम्हाला पुन्हा काही सांगावं लागणार नाही.",
+      "tts": "मी तुम्हाला लगेच आमच्या प्रतिनिधीशी जोडत आहे. मी सगळी माहिती पुढे पाठवली आहे, तुम्हाला पुन्हा काही सांगावं लागणार नाही.",
+      "translation_en": "Connecting you to a human agent right away with full conversation details."
+    }
+  },
+  "refuse_risky": {
+    "en": {
+      "display": "For your safety, please do not open the router or touch internal parts or fibre cables. I am escalating this to a specialist.",
+      "tts": "For your safety, please do not open the router or touch internal parts or fibre cables. I am escalating this to a specialist.",
+      "translation_en": "For your safety, please do not open the router or touch internal parts. Escalating to a specialist."
+    },
+    "hi": {
+      "display": "आपकी सुरक्षा के लिए, कृपया राउटर न खोलें और अंदर के हिस्से या फाइबर केबल को न छुएं। मैं यह केस विशेषज्ञ को भेज रहा हूँ।",
+      "tts": "आपकी सुरक्षा के लिए, कृपया राउटर न खोलें और अंदर के हिस्से या फाइबर केबल को न छुएं। मैं यह केस विशेषज्ञ को भेज रहा हूँ।",
+      "translation_en": "For your safety, please do not open the router or touch internal parts. Escalating to a specialist."
+    },
+    "hi_latin": {
+      "display": "Aapki safety ke liye, kripya router mat kholiye aur fibre cable ko mat chhuiye. Main yeh case specialist ko bhej raha hoon.",
+      "tts": "Aapki safety ke liye, kripya router mat kholiye aur fibre cable ko mat chhuiye. Main yeh case specialist ko bhej raha hoon.",
+      "translation_en": "For your safety, please do not open the router or touch internal parts. Escalating to a specialist."
+    },
+    "mr": {
+      "display": "तुमच्या सुरक्षिततेसाठी, कृपया राउटर उघडू नका आणि आतल्या भागांना किंवा फायबर केबलला हात लावू नका. मी ही केस तज्ज्ञांकडे पाठवत आहे.",
+      "tts": "तुमच्या सुरक्षिततेसाठी, कृपया राउटर उघडू नका आणि आतल्या भागांना किंवा फायबर केबलला हात लावू नका. मी ही केस तज्ज्ञांकडे पाठवत आहे.",
+      "translation_en": "For your safety, please do not open the router or touch internal parts. Escalating to a specialist."
+    }
+  },
+  "out_of_kb": {
+    "en": {
+      "display": "I don't have verified information for that in my knowledge base. Let me connect you to a human agent.",
+      "tts": "I don't have verified information for that in my knowledge base. Let me connect you to a human agent.",
+      "translation_en": "I don't have verified information for that in my knowledge base. Escalating to a human agent."
+    },
+    "hi": {
+      "display": "मेरे पास इस विषय की सत्यापित जानकारी नहीं है। मैं आपको हमारे एजेंट से जोड़ रहा हूँ।",
+      "tts": "मेरे पास इस विषय की सत्यापित जानकारी नहीं है। मैं आपको हमारे एजेंट से जोड़ रहा हूँ।",
+      "translation_en": "I don't have verified information for that in my knowledge base. Escalating to a human agent."
+    },
+    "hi_latin": {
+      "display": "Mere paas iski verified jaankari nahi hai. Main aapko human agent se connect kar raha hoon.",
+      "tts": "Mere paas iski verified jaankari nahi hai. Main aapko human agent se connect kar raha hoon.",
+      "translation_en": "I don't have verified information for that in my knowledge base. Escalating to a human agent."
+    },
+    "mr": {
+      "display": "माझ्याकडे याबद्दल प्रमाणित माहिती नाही. मी तुम्हाला आमच्या प्रतिनिधीशी जोडत आहे.",
+      "tts": "माझ्याकडे याबद्दल प्रमाणित माहिती नाही. मी तुम्हाला आमच्या प्रतिनिधीशी जोडत आहे.",
+      "translation_en": "I don't have verified information for that in my knowledge base. Escalating to a human agent."
+    }
+  },
+  "retry_unclear": {
+    "en": {
+      "display": "I couldn't hear that clearly. Could you say it again?",
+      "tts": "I couldn't hear that clearly. Could you say it again?",
+      "translation_en": "I couldn't hear that clearly. Could you say it again?"
+    },
+    "hi": {
+      "display": "मुझे आपकी आवाज़ साफ सुनाई नहीं दी। क्या आप दोबारा बोल सकते हैं?",
+      "tts": "मुझे आपकी आवाज़ साफ सुनाई नहीं दी। क्या आप दोबारा बोल सकते हैं?",
+      "translation_en": "I couldn't hear that clearly. Could you say it again?"
+    },
+    "hi_latin": {
+      "display": "Mujhe aapki aawaz saaf sunai nahi di. Kya aap dobara bol sakte hain?",
+      "tts": "Mujhe aapki aawaz saaf sunai nahi di. Kya aap dobara bol sakte hain?",
+      "translation_en": "I couldn't hear that clearly. Could you say it again?"
+    },
+    "mr": {
+      "display": "मला नीट ऐकू आलं नाही. कृपया पुन्हा सांगाल का?",
+      "tts": "मला नीट ऐकू आलं नाही. कृपया पुन्हा सांगाल का?",
+      "translation_en": "I couldn't hear that clearly. Could you say it again?"
+    }
+  },
+  "retry_options": {
+    "en": {
+      "display": "Let's try tapping one of these options instead.",
+      "tts": "Let's try tapping one of these options instead: Internet not working, Red light on router, or Talk to a human.",
+      "translation_en": "Let's try tapping one of these options instead."
+    },
+    "hi": {
+      "display": "कृपया नीचे दिए गए विकल्पों में से एक चुनें।",
+      "tts": "कृपया नीचे दिए गए विकल्पों में से एक चुनें: इंटरनेट नहीं चल रहा, लाल लाइट जल रही है, या एजेंट से बात करें।",
+      "translation_en": "Please tap one of the options below."
+    },
+    "hi_latin": {
+      "display": "Kripya neeche diye gaye options mein se ek chunein.",
+      "tts": "Kripya neeche diye gaye options mein se ek chunein: WiFi nahi chal raha, Laal light jal rahi hai, ya Insaan se baat karni hai.",
+      "translation_en": "Please tap one of the options below."
+    },
+    "mr": {
+      "display": "कृपया खालीलपैकी एक पर्याय निवडा.",
+      "tts": "कृपया खालीलपैकी एक पर्याय निवडा: इंटरनेट बंद आहे, लाल दिवा लागला आहे, किंवा प्रतिनिधीशी बोला.",
+      "translation_en": "Please tap one of the options below."
+    }
+  },
+  "silence_prompt": {
+    "en": {
+      "display": "Are you still there? You can speak, type, or tap an option below.",
+      "tts": "Are you still there? You can speak, type, or tap an option below.",
+      "translation_en": "Are you still there? You can speak, type, or tap an option below."
+    },
+    "hi": {
+      "display": "क्या आप सुन पा रहे हैं? आप बोल सकते हैं, लिख सकते हैं, या नीचे विकल्प चुन सकते हैं।",
+      "tts": "क्या आप सुन पा रहे हैं? आप बोल सकते हैं, लिख सकते हैं, या नीचे विकल्प चुन सकते हैं।",
+      "translation_en": "Are you still there? You can speak, type, or tap an option below."
+    },
+    "hi_latin": {
+      "display": "Kya aap sun pa rahe hain? Aap bol sakte hain, type kar sakte hain, ya option choose kar sakte hain.",
+      "tts": "Kya aap sun pa rahe hain? Aap bol sakte hain, type kar sakte hain, ya option choose kar sakte hain.",
+      "translation_en": "Are you still there? You can speak, type, or tap an option below."
+    },
+    "mr": {
+      "display": "तुम्ही ऐकत आहात का? तुम्ही बोलू शकता, टाईप करू शकता किंवा पर्याय निवडू शकता.",
+      "tts": "तुम्ही ऐकत आहात का? तुम्ही बोलू शकता, टाईप करू शकता किंवा पर्याय निवडू शकता.",
+      "translation_en": "Are you still there? You can speak, type, or tap an option below."
+    }
+  },
+  "ask_language_once": {
+    "en": {
+      "display": "Should we speak in Hindi, Marathi, or English? / हिंदी में बात करें या मराठी में?",
+      "tts": "Should we speak in Hindi, Marathi, or English?",
+      "translation_en": "Should we speak in Hindi, Marathi, or English?"
+    },
+    "hi": {
+      "display": "हिंदी में बात करें या मराठी में? / हिंदी की मराठी?",
+      "tts": "हिंदी में बात करें या मराठी में?",
+      "translation_en": "Should we speak in Hindi or Marathi?"
+    },
+    "hi_latin": {
+      "display": "Hindi mein baat karein ya Marathi mein? / हिंदी की मराठी?",
+      "tts": "Hindi mein baat karein ya Marathi mein?",
+      "translation_en": "Should we speak in Hindi or Marathi?"
+    },
+    "mr": {
+      "display": "मराठीत बोलायचं की हिंदीत? / हिंदी की मराठी?",
+      "tts": "मराठीत बोलायचं की हिंदीत?",
+      "translation_en": "Should we speak in Marathi or Hindi?"
+    }
+  },
+  "language_locked": {
+    "en": {
+      "display": "Got it, I'll continue in English. How can I help?",
+      "tts": "Got it, I'll continue in English. How can I help?",
+      "translation_en": "Got it, I'll continue in English. How can I help?"
+    },
+    "hi": {
+      "display": "ठीक है, अब हम हिंदी में बात करेंगे। बताइए, क्या मदद कर सकता हूँ?",
+      "tts": "ठीक है, अब हम हिंदी में बात करेंगे। बताइए, क्या मदद कर सकता हूँ?",
+      "translation_en": "Got it, I'll continue in Hindi. How can I help?"
+    },
+    "hi_latin": {
+      "display": "Theek hai, ab hum Hinglish mein baat karenge. Bataiye, kya madad karoon?",
+      "tts": "Theek hai, ab hum Hinglish mein baat karenge. Bataiye, kya madad karoon?",
+      "translation_en": "Got it, I'll continue in Hinglish. How can I help?"
+    },
+    "mr": {
+      "display": "ठीक आहे, आता आपण मराठीत बोलूया. सांगा, काय मदत करू?",
+      "tts": "ठीक आहे, आता आपण मराठीत बोलूया. सांगा, काय मदत करू?",
+      "translation_en": "Got it, I'll continue in Marathi. How can I help?"
+    }
+  },
+  "slower_ack": {
+    "en": {
+      "display": "Sure, I'll speak slower and keep steps short.",
+      "tts": "Sure, I'll speak slower and keep steps short.",
+      "translation_en": "Sure, I'll speak slower and keep steps short."
+    },
+    "hi": {
+      "display": "जी बिल्कुल, अब मैं धीरे और छोटे वाक्यों में बोलूँगा।",
+      "tts": "जी बिल्कुल, अब मैं धीरे और छोटे वाक्यों में बोलूँगा।",
+      "translation_en": "Sure, I'll speak slower and in shorter sentences."
+    },
+    "hi_latin": {
+      "display": "Ji bilkul, ab main dheere aur chhote sentences mein bolunga.",
+      "tts": "Ji bilkul, ab main dheere aur chhote sentences mein bolunga.",
+      "translation_en": "Sure, I'll speak slower and in shorter sentences."
+    },
+    "mr": {
+      "display": "हो नक्की, आता मी हळू आणि सोप्या वाक्यांत बोलतो.",
+      "tts": "हो नक्की, आता मी हळू आणि सोप्या वाक्यांत बोलतो.",
+      "translation_en": "Sure, I'll speak slower and in simpler sentences."
+    }
+  }
+}

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "build": "tsc -p tsconfig.json && node -e \"require('fs').cpSync('src/db/schema.sql', 'dist/db/schema.sql')\"",
+    "build": "tsc -p tsconfig.json && node -e \"const fs=require('fs');fs.cpSync('src/db/schema.sql','dist/db/schema.sql');fs.cpSync('src/agent/scripts','dist/agent/scripts',{recursive:true})\"",
     "start": "node dist/index.js",
     "type-check": "tsc --noEmit",
     "test": "vitest run"
