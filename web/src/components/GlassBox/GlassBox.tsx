@@ -74,7 +74,7 @@ export function GlassBox({ sessionId, agentState }: GlassBoxProps) {
   return (
     <aside
       aria-label="Sahayak Glass Box"
-      className="flex h-full max-h-[calc(100vh-8rem)] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs"
+      className="flex h-full max-h-[calc(100vh-7rem)] flex-col overflow-hidden rounded-2xl border border-[#E5E0D5] bg-white"
     >
       <NarrationBar
         narration={latestNarration}

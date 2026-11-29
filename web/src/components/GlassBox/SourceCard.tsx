@@ -58,12 +58,12 @@ export function SourceCard({ kbCardId, presenterMode }: SourceCardProps) {
 
   if (!kbCardId || !card) {
     return (
-      <div className="border-b border-slate-200 bg-white px-3.5 py-2.5 text-xs text-slate-500">
-        <div className="flex items-center gap-1.5 font-medium text-slate-600">
-          <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+      <div className="border-b border-[#E5E0D5] bg-white px-4 py-3 text-xs text-[#535A63]">
+        <div className="flex items-center gap-1.5 font-semibold text-[#15181C]">
+          <FileText className="h-3.5 w-3.5 text-[#0D5C63]" aria-hidden="true" />
           <span>Cited KB Source</span>
         </div>
-        <p className="mt-1">
+        <p className="mt-1 text-[#535A63]">
           No KB card cited yet. Every substantive answer cites a verified page.
         </p>
       </div>
@@ -71,15 +71,15 @@ export function SourceCard({ kbCardId, presenterMode }: SourceCardProps) {
   }
 
   const statusColors: Record<KbCardDetail['status'], string> = {
-    verified: 'bg-emerald-100 text-emerald-900',
-    conflict: 'bg-amber-100 text-amber-900',
-    draft: 'bg-slate-200 text-slate-800',
+    verified: 'bg-emerald-50 text-emerald-800 border border-emerald-200',
+    conflict: 'bg-amber-50 text-amber-900 border border-amber-200',
+    draft: 'bg-[#FAF8F4] text-[#535A63] border border-[#E5E0D5]',
   };
 
   return (
-    <div className="border-b border-slate-200 bg-white p-3.5">
+    <div className="border-b border-[#E5E0D5] bg-white p-4">
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-teal-800">
+        <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0D5C63]">
           <BookCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Cited Source Card</span>
         </div>
@@ -91,15 +91,15 @@ export function SourceCard({ kbCardId, presenterMode }: SourceCardProps) {
       </div>
 
       <p
-        className={`mt-1.5 font-semibold text-slate-900 ${presenterMode ? 'text-base' : 'text-sm'}`}
+        className={`mt-1.5 font-semibold text-[#15181C] ${presenterMode ? 'text-base' : 'text-sm'}`}
       >
         {card.title}
       </p>
-      <p className="mt-0.5 font-mono text-xs text-slate-600">
+      <p className="mt-0.5 font-mono text-xs text-[#535A63]">
         {card.sourceDocTitle ?? 'Knowledge Base'} · p.{card.sourcePage ?? 1}
       </p>
       <p
-        className={`mt-1.5 rounded bg-slate-50 p-2 text-slate-700 border border-slate-200 ${
+        className={`mt-2 rounded-lg border border-[#E5E0D5] bg-[#FAF8F4] p-2.5 text-[#15181C] ${
           presenterMode ? 'text-sm' : 'text-xs'
         }`}
       >

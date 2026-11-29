@@ -312,36 +312,36 @@ export function Call() {
   };
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-5">
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_430px]">
+    <main className="mx-auto max-w-[1440px] px-5 py-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_440px]">
         {/* Left column: Phone Call Surface */}
         <section aria-label="Voice Call" className="space-y-4">
           {/* Caller Card */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-teal-700 text-white">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E5E0D5] bg-white px-5 py-4">
+            <div className="flex items-center gap-3.5">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0D5C63] text-white">
                 <PhoneCall className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <h1 className="text-base font-semibold text-slate-900">
+                <h1 className="text-base font-bold tracking-[-0.01em] text-[#15181C]">
                   {activeCompany?.name ?? 'NetBridge Broadband'}
                 </h1>
-                <p className="text-xs text-slate-600">
+                <p className="text-xs font-medium text-[#535A63]">
                   {activeCompany?.domain ?? 'Fibre Broadband'} · Sahayak Voice Support
                 </p>
               </div>
             </div>
 
             <div className="flex items-center gap-3">
-              <span className="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-sm font-semibold text-slate-800">
+              <span className="rounded-lg border border-[#E5E0D5] bg-[#FAF8F4] px-3 py-1.5 font-mono text-sm font-semibold tabular-nums text-[#15181C]">
                 {formatTimer(elapsedSec)}
               </span>
               <button
                 type="button"
                 onClick={() => void startNewSession(activeCompanySlug)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E0D5] bg-white px-3 py-1.5 text-xs font-semibold text-[#15181C] transition-colors hover:bg-[#FAF8F4]"
               >
-                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                <RotateCcw className="h-3.5 w-3.5 text-[#535A63]" aria-hidden="true" />
                 New Call
               </button>
             </div>
@@ -378,19 +378,19 @@ export function Call() {
           )}
 
           {/* Live Captions */}
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-              <h2 className="text-sm font-semibold text-slate-900">Live Captions</h2>
+          <div className="rounded-2xl border border-[#E5E0D5] bg-white p-5">
+            <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E0D5] pb-3">
+              <h2 className="text-sm font-bold tracking-[-0.01em] text-[#15181C]">Live Captions</h2>
 
               <div className="flex flex-wrap items-center gap-2">
-                <label className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-medium text-slate-700">
-                  <Languages className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
+                <label className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E0D5] bg-[#FAF8F4] px-2.5 py-1 text-xs font-medium text-[#535A63]">
+                  <Languages className="h-3.5 w-3.5 text-[#0D5C63]" aria-hidden="true" />
                   <span className="sr-only">Language</span>
                   <select
                     aria-label="Language override"
                     value={lang}
                     onChange={(e) => handleLanguageOverride(e.target.value as TtsLang)}
-                    className="bg-transparent font-medium text-slate-900 focus:outline-none"
+                    className="cursor-pointer bg-transparent font-semibold text-[#15181C] focus:outline-none"
                   >
                     <option value="hinglish">Hinglish</option>
                     <option value="hi">Hindi (हिन्दी)</option>
@@ -401,16 +401,16 @@ export function Call() {
 
                 <span
                   title="Active Web Speech STT recognition locale"
-                  className="rounded-md border border-slate-200 bg-slate-100 px-2 py-1 font-mono text-[11px] font-medium text-slate-700"
+                  className="rounded-lg border border-[#E5E0D5] bg-[#FAF8F4] px-2.5 py-1 font-mono text-[11px] font-medium text-[#535A63]"
                 >
                   STT: {sttLocale}
                 </span>
               </div>
             </div>
 
-            <div className="min-h-[180px] max-h-[280px] space-y-2.5 overflow-y-auto pr-1">
+            <div className="min-h-[190px] max-h-[290px] space-y-3 overflow-y-auto pr-1">
               {captions.length === 0 && !interimText && (
-                <p className="py-10 text-center text-sm text-slate-500">
+                <p className="py-12 text-center text-sm text-[#535A63]">
                   Tap the mic or choose a demo utterance below to start talking with Sahayak.
                 </p>
               )}
@@ -421,10 +421,10 @@ export function Call() {
                   className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
                 >
                   <div
-                    className={`max-w-[85%] rounded-xl px-3.5 py-2.5 text-sm ${
+                    className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm ${
                       msg.sender === 'user'
-                        ? 'bg-slate-900 text-white'
-                        : 'border border-teal-200 bg-teal-50 text-slate-900'
+                        ? 'bg-[#15181C] text-white'
+                        : 'border border-[#B8D9DC] bg-[#E8F3F3] text-[#15181C]'
                     }`}
                   >
                     <p className="leading-relaxed">{msg.text}</p>
@@ -476,17 +476,17 @@ export function Call() {
           </div>
 
           {/* Big Mic & Controls */}
-          <div className="flex flex-col items-center gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+          <div className="flex flex-col items-center gap-3.5 rounded-2xl border border-[#E5E0D5] bg-white p-5">
             <div className="flex items-center gap-5">
               <button
                 type="button"
                 onClick={toggleMic}
                 aria-label={isListening ? 'Stop microphone' : 'Start microphone'}
                 aria-pressed={isListening}
-                className={`flex h-16 w-16 items-center justify-center rounded-full shadow-sm transition-colors ${
+                className={`flex h-16 w-16 items-center justify-center rounded-full transition-all ${
                   isListening
-                    ? 'bg-red-600 text-white hover:bg-red-700'
-                    : 'bg-teal-700 text-white hover:bg-teal-800'
+                    ? 'bg-red-600 text-white ring-4 ring-red-100 hover:bg-red-700'
+                    : 'bg-[#0D5C63] text-white hover:bg-[#09464C]'
                 }`}
               >
                 {isListening ? (

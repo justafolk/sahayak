@@ -87,7 +87,7 @@ export function Studio() {
   ];
 
   return (
-    <main className="mx-auto max-w-7xl space-y-5 px-4 py-6">
+    <main className="mx-auto max-w-[1440px] space-y-5 px-5 py-6">
       {toast && (
         <div
           role="status"
@@ -110,40 +110,40 @@ export function Studio() {
         </div>
       ) : data ? (
         <>
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E5E0D5] bg-white px-6 py-4">
             <div>
               <div className="flex items-center gap-2.5">
-                <h1 className="text-xl font-bold text-slate-900">
+                <h1 className="text-xl font-bold tracking-[-0.02em] text-[#15181C]">
                   {data.company.name} — Company Studio
                 </h1>
                 <span
-                  className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                  className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
                     data.company.status === 'live'
-                      ? 'bg-emerald-100 text-emerald-900'
-                      : 'bg-amber-100 text-amber-900'
+                      ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                      : 'border-amber-200 bg-amber-50 text-amber-900'
                   }`}
                 >
                   {data.company.status === 'live' ? 'Live' : 'Draft'}
                 </span>
               </div>
-              <p className="mt-0.5 text-sm text-slate-600">{data.company.domain}</p>
+              <p className="mt-0.5 text-sm text-[#535A63]">{data.company.domain}</p>
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 text-right">
-                <p className="text-xs text-slate-600">Coverage</p>
+              <div className="rounded-xl border border-[#E5E0D5] bg-[#FAF8F4] px-4 py-2 text-right">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-[#535A63]">Coverage</p>
                 <p
-                  className={`text-lg font-bold ${
+                  className={`font-mono text-lg font-bold tabular-nums ${
                     data.coverage.score >= 80 ? 'text-emerald-700' : 'text-amber-700'
                   }`}
                 >
                   {data.coverage.score}%
                 </p>
               </div>
-              <div className="rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 text-right">
-                <p className="text-xs text-slate-600">Open Conflicts</p>
+              <div className="rounded-xl border border-[#E5E0D5] bg-[#FAF8F4] px-4 py-2 text-right">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-[#535A63]">Open Conflicts</p>
                 <p
-                  className={`text-lg font-bold ${
+                  className={`font-mono text-lg font-bold tabular-nums ${
                     data.coverage.openConflicts === 0 ? 'text-emerald-700' : 'text-red-700'
                   }`}
                 >
@@ -160,7 +160,7 @@ export function Studio() {
             company={data.company}
           />
 
-          <nav aria-label="Studio sections" className="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+          <nav aria-label="Studio sections" className="flex flex-wrap gap-2 border-b border-[#E5E0D5] pb-3.5">
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const active = activeTab === tab.id;
@@ -169,18 +169,18 @@ export function Studio() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all ${
                     active
-                      ? 'bg-teal-700 text-white'
-                      : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                      ? 'bg-[#0D5C63] text-white'
+                      : 'border border-[#E5E0D5] bg-white text-[#535A63] hover:bg-[#FAF8F4] hover:text-[#15181C]'
                   }`}
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />
                   <span>{tab.label}</span>
                   {tab.badge !== undefined && (
                     <span
-                      className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
-                        active ? 'bg-teal-800 text-white' : 'bg-slate-100 text-slate-700'
+                      className={`rounded-full px-2 py-0.5 font-mono text-xs font-semibold tabular-nums ${
+                        active ? 'bg-[#09464C] text-white' : 'bg-[#F6F4EF] text-[#15181C]'
                       }`}
                     >
                       {tab.badge}

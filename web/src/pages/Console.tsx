@@ -555,12 +555,12 @@ export function Console() {
                         setSelectedId(c.id);
                         if (highlightedId === c.id) setHighlightedId(null);
                       }}
-                      className={`w-full rounded-lg border p-3 text-left transition-colors ${
+                      className={`w-full rounded-xl border p-3.5 text-left transition-all ${
                         isSelected
-                          ? 'border-teal-700 bg-teal-50/60'
+                          ? 'border-[#0D5C63] bg-[#E8F3F3]/70'
                           : isHighlighted
                             ? 'border-amber-400 bg-amber-50'
-                            : 'border-slate-200 bg-white hover:bg-slate-50'
+                            : 'border-[#E5E0D5] bg-white hover:bg-[#FAF8F4]'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">

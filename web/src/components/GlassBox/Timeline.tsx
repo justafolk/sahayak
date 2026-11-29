@@ -69,8 +69,8 @@ export function Timeline({ events, selectedEventId, onSelectEvent, presenterMode
             <button
               type="button"
               onClick={() => onSelectEvent(evt)}
-              className={`w-full rounded-lg border p-2.5 text-left transition-colors ${style.row} ${
-                isSelected ? 'ring-2 ring-teal-600 ring-offset-1' : 'hover:brightness-98'
+              className={`w-full rounded-xl border p-3 text-left transition-all ${style.row} ${
+                isSelected ? 'ring-2 ring-[#0D5C63] ring-offset-1' : 'hover:brightness-98'
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-1.5">

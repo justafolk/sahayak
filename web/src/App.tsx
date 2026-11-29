@@ -20,7 +20,7 @@ export function App() {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-slate-50">
+      <div className="min-h-screen bg-[#F6F4EF] text-[#15181C]">
         <ShellHeader />
         <Routes>
           <Route path="/" element={<Navigate to="/call" replace />} />

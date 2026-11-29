@@ -38,25 +38,25 @@ export function NarrationBar({
   lastRuleText,
   presenterMode,
 }: NarrationBarProps) {
-  const stateClasses = STATE_BADGE_COLORS[agentState] ?? 'bg-teal-50 text-teal-900 border-teal-200';
+  const stateClasses = STATE_BADGE_COLORS[agentState] ?? 'bg-[#E8F3F3] text-[#0D5C63] border-[#B8D9DC]';
 
   return (
-    <div className="space-y-2 border-b border-slate-200 bg-slate-50 p-3.5">
+    <div className="space-y-2.5 border-b border-[#E5E0D5] bg-[#FAF8F4] p-4">
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-600">
-          <Sparkles className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
+        <div className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[#535A63] uppercase">
+          <Sparkles className="h-3.5 w-3.5 text-[#0D5C63]" aria-hidden="true" />
           <span>Glass Box</span>
         </div>
         <span
-          className={`rounded-full border px-2.5 py-0.5 font-mono text-xs font-semibold ${stateClasses}`}
+          className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums ${stateClasses}`}
         >
           {agentState}
         </span>
       </div>
 
       <p
-        className={`font-medium leading-snug text-slate-900 ${
-          presenterMode ? 'text-lg' : 'text-sm'
+        className={`font-semibold leading-snug tracking-[-0.01em] text-[#15181C] ${
+          presenterMode ? 'text-lg' : 'text-[15px]'
         }`}
       >
         {narration || 'Waiting for conversation to begin…'}
@@ -65,7 +65,7 @@ export function NarrationBar({
       {lastRuleText && (
         <div
           role="status"
-          className={`flex items-center gap-1.5 rounded-md border border-amber-300 bg-amber-50 px-2.5 py-1.5 font-medium text-amber-950 ${
+          className={`flex items-center gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 font-medium text-amber-950 ${
             presenterMode ? 'text-sm' : 'text-xs'
           }`}
         >
