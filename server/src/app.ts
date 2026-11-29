@@ -5,8 +5,10 @@ import express from 'express';
 import type Database from 'better-sqlite3';
 import { TraceBus } from './agent/trace.js';
 import { getRuntimeStatus } from './config/status.js';
+import { createCasesRouter } from './routes/cases.js';
 import { createCompaniesRouter } from './routes/companies.js';
 import { createDemoRouter } from './routes/demo.js';
+import { createStudioRouter } from './routes/studio.js';
 import { createTraceRouter } from './routes/trace.js';
 import { createTurnRouter } from './routes/turn.js';
 
@@ -39,6 +41,8 @@ export function createApp(db: Database.Database, webDistDir?: string): AppContex
   app.use('/api/trace', createTraceRouter(traceBus));
   app.use('/api', createTurnRouter(db, traceBus));
   app.use('/api', createDemoRouter(db));
+  app.use('/api', createCasesRouter(db, traceBus));
+  app.use('/api', createStudioRouter(db, traceBus));
 
   const demoAssetsDir = path.resolve(__dirname, '..', '..', '..', 'demo-assets');
   if (fs.existsSync(demoAssetsDir)) {

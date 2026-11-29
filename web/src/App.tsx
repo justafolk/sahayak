@@ -2,8 +2,10 @@ import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ShellHeader } from './components/ShellHeader';
 import { Call } from './pages/Call';
+import { Console } from './pages/Console';
 import { DevPhotos } from './pages/DevPhotos';
-import { PlaceholderPage } from './pages/PlaceholderPage';
+import { Studio } from './pages/Studio/Studio';
+import { WhatsApp } from './pages/WhatsApp';
 import { useAppStore } from './store/appStore';
 
 /**
@@ -24,36 +26,9 @@ export function App() {
           <Route path="/" element={<Navigate to="/call" replace />} />
           <Route path="/call" element={<Call />} />
           <Route path="/dev/photos" element={<DevPhotos />} />
-          <Route
-            path="/whatsapp"
-            element={
-              <PlaceholderPage
-                title="WhatsApp Simulator"
-                description="Simulator · adapter ready for WhatsApp Business API. Voice notes, photo tray, and docked Glass Box."
-                milestone="M1 Shell · Next: M6 WhatsApp Simulator"
-              />
-            }
-          />
-          <Route
-            path="/console"
-            element={
-              <PlaceholderPage
-                title="Agent Console"
-                description="Live SSE escalation queue, structured case briefs, take-over, and mini dashboard."
-                milestone="M1 Shell · Next: M4 Agent Console"
-              />
-            }
-          />
-          <Route
-            path="/studio"
-            element={
-              <PlaceholderPage
-                title="Company Studio"
-                description="Knowledge base pipeline, cards, conflicts interview, rules editor, coverage, and go-live checklist."
-                milestone="M1 Shell · Next: M5 Company Studio"
-              />
-            }
-          />
+          <Route path="/whatsapp" element={<WhatsApp />} />
+          <Route path="/console" element={<Console />} />
+          <Route path="/studio" element={<Studio />} />
         </Routes>
       </div>
     </BrowserRouter>
