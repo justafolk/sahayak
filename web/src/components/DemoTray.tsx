@@ -49,7 +49,7 @@ export function DemoTray({
     let active = true;
     fetch('/api/demo-photos')
       .then((res) => {
-        if (!res.ok) throw new Error('Failed to load demo photos');
+        if (!res.ok) throw new Error('Failed to load demo frames');
         return res.json() as Promise<{ photos: DemoPhotoItem[] }>;
       })
       .then((data) => {
@@ -59,7 +59,7 @@ export function DemoTray({
       })
       .catch((err) => {
         if (!active) return;
-        setError(err instanceof Error ? err.message : 'Unable to load demo photos');
+        setError(err instanceof Error ? err.message : 'Unable to load demo frames');
         setLoading(false);
       });
 
@@ -83,25 +83,29 @@ export function DemoTray({
 
   return (
     <section
-      aria-label="Demo photo tray"
-      className={`rounded-xl border bg-white p-3 transition-shadow ${
-        highlighted ? 'border-amber-500 ring-2 ring-amber-400' : 'border-slate-200'
+      aria-label="Demo media tray"
+      className={`rounded-xl border bg-white p-3 transition-colors ${
+        highlighted
+          ? 'border-amber-500 ring-2 ring-amber-400/70'
+          : 'border-[var(--border-hairline)]'
       }`}
     >
       <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Images className="h-4 w-4 text-teal-700" aria-hidden="true" />
-          <h3 className="text-sm font-semibold text-slate-900">Demo Photos</h3>
+          <Images className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
+          <h3 className="text-xs font-bold uppercase tracking-wide text-[var(--ink-primary)]">
+            Demo Snapshots
+          </h3>
           {highlighted ? (
-            <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900">
-              Pick a demo photo
+            <span className="rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-950">
+              Select one to send
             </span>
           ) : null}
         </div>
 
-        <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-800 hover:bg-slate-100">
-          <ImagePlus className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
-          Upload photo
+        <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-muted)] focus-within:ring-2 focus-within:ring-[var(--accent-primary)]">
+          <ImagePlus className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
+          <span>Upload file</span>
           <input
             ref={fileInputRef}
             type="file"
@@ -113,9 +117,13 @@ export function DemoTray({
       </div>
 
       {loading ? (
-        <p className="py-4 text-center text-xs text-slate-600">Loading demo photos...</p>
+        <p className="py-4 text-center text-xs text-[var(--ink-secondary)]">
+          Loading demo snapshots…
+        </p>
       ) : error ? (
-        <p className="py-3 text-center text-xs text-red-700">{error}</p>
+        <p role="alert" className="py-3 text-center text-xs font-medium text-red-700">
+          {error}
+        </p>
       ) : (
         <div className="flex gap-2.5 overflow-x-auto pb-1">
           {photos.map((photo) => {
@@ -124,21 +132,24 @@ export function DemoTray({
               <button
                 key={photo.id}
                 type="button"
+                aria-pressed={isSelected}
                 onClick={() => onSelectDemoPhoto(photo.id)}
-                className={`group flex w-28 shrink-0 flex-col overflow-hidden rounded-lg border text-left transition-colors focus:outline-none focus:ring-2 focus:ring-teal-600 ${
+                className={`group flex w-32 shrink-0 flex-col overflow-hidden rounded-lg border text-left transition-colors ${
                   isSelected
-                    ? 'border-teal-700 bg-teal-50'
-                    : 'border-slate-200 bg-slate-50 hover:border-slate-400'
+                    ? 'border-[var(--accent-primary)] bg-[var(--accent-primary-soft)]'
+                    : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)] hover:border-[var(--border-strong)]'
                 }`}
               >
-                <div className="aspect-[16/9] w-full bg-slate-900">
+                <div className="aspect-[16/9] w-full bg-[var(--bg-rail)]">
                   <img
                     src={photo.thumbnailUrl}
                     alt={formatDemoLabel(photo.id)}
+                    width={128}
+                    height={72}
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <span className="truncate px-2 py-1 text-[11px] font-medium text-slate-800">
+                <span className="truncate px-2 py-1.5 text-[11px] font-semibold text-[var(--ink-primary)]">
                   {formatDemoLabel(photo.id)}
                 </span>
               </button>

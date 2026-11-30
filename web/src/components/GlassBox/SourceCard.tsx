@@ -58,48 +58,50 @@ export function SourceCard({ kbCardId, presenterMode }: SourceCardProps) {
 
   if (!kbCardId || !card) {
     return (
-      <div className="border-b border-[#E5E0D5] bg-white px-4 py-3 text-xs text-[#535A63]">
-        <div className="flex items-center gap-1.5 font-semibold text-[#15181C]">
-          <FileText className="h-3.5 w-3.5 text-[#0D5C63]" aria-hidden="true" />
+      <div className="border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-4 py-3 text-xs text-[var(--ink-secondary)]">
+        <div className="flex items-center gap-1.5 font-semibold text-[var(--ink-primary)]">
+          <FileText className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
           <span>Cited KB Source</span>
         </div>
-        <p className="mt-1 text-[#535A63]">
-          No KB card cited yet. Every substantive answer cites a verified page.
+        <p className="mt-1">
+          No KB card cited yet. Substantive replies cite a verified manual page.
         </p>
       </div>
     );
   }
 
   const statusColors: Record<KbCardDetail['status'], string> = {
-    verified: 'bg-emerald-50 text-emerald-800 border border-emerald-200',
-    conflict: 'bg-amber-50 text-amber-900 border border-amber-200',
-    draft: 'bg-[#FAF8F4] text-[#535A63] border border-[#E5E0D5]',
+    verified: 'border-emerald-200 bg-emerald-50 text-emerald-900',
+    conflict: 'border-amber-200 bg-amber-50 text-amber-950',
+    draft: 'border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)]',
   };
 
   return (
-    <div className="border-b border-[#E5E0D5] bg-white p-4">
+    <div className="border-b border-[var(--border-hairline)] bg-white px-4 py-3.5">
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0D5C63]">
+        <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-primary)]">
           <BookCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Cited Source Card</span>
         </div>
         <span
-          className={`rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase ${statusColors[card.status]}`}
+          className={`rounded-md border px-2 py-0.5 text-[11px] font-semibold uppercase ${statusColors[card.status]}`}
         >
           {card.status}
         </span>
       </div>
 
       <p
-        className={`mt-1.5 font-semibold text-[#15181C] ${presenterMode ? 'text-base' : 'text-sm'}`}
+        className={`mt-1.5 font-semibold text-[var(--ink-primary)] ${
+          presenterMode ? 'text-base' : 'text-sm'
+        }`}
       >
         {card.title}
       </p>
-      <p className="mt-0.5 font-mono text-xs text-[#535A63]">
+      <p className="mt-0.5 font-mono text-xs text-[var(--ink-secondary)]">
         {card.sourceDocTitle ?? 'Knowledge Base'} · p.{card.sourcePage ?? 1}
       </p>
       <p
-        className={`mt-2 rounded-lg border border-[#E5E0D5] bg-[#FAF8F4] p-2.5 text-[#15181C] ${
+        className={`mt-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-2.5 text-[var(--ink-primary)] ${
           presenterMode ? 'text-sm' : 'text-xs'
         }`}
       >

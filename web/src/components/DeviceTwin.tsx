@@ -36,7 +36,7 @@ function getLedVisualClasses(state: DeviceLedState | undefined): {
   if (!state || state.status === 'off' || state.color === 'off') {
     return {
       circleClass: 'bg-slate-700 border border-slate-600',
-      labelClass: 'text-slate-400',
+      labelClass: 'text-slate-300',
       statusText: 'Off',
     };
   }
@@ -49,26 +49,26 @@ function getLedVisualClasses(state: DeviceLedState | undefined): {
     };
     return {
       circleClass: `border-2 border-dashed ${borderByColor[state.color]} motion-safe:animate-pulse`,
-      labelClass: 'text-slate-200',
-      statusText: 'Pending',
+      labelClass: 'text-slate-100',
+      statusText: `Pending (${state.color})`,
     };
   }
 
   const confirmedByColor: Record<Exclude<LedColor, 'off'>, string> = {
-    green: 'bg-emerald-500 border border-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.75)]',
-    red: 'bg-red-500 border border-red-300 shadow-[0_0_12px_rgba(239,68,68,0.8)]',
-    amber: 'bg-amber-400 border border-amber-200 shadow-[0_0_12px_rgba(251,191,36,0.75)]',
+    green: 'bg-emerald-500 border border-emerald-300 shadow-[0_2px_10px_rgba(16,185,129,0.65)]',
+    red: 'bg-red-500 border border-red-300 shadow-[0_2px_10px_rgba(239,68,68,0.7)]',
+    amber: 'bg-amber-400 border border-amber-200 shadow-[0_2px_10px_rgba(251,191,36,0.65)]',
   };
 
   return {
     circleClass: `${confirmedByColor[state.color]} ${state.blinking ? 'motion-safe:animate-pulse' : ''}`,
     labelClass: 'text-white font-semibold',
-    statusText: state.blinking ? 'Blinking' : 'Confirmed',
+    statusText: state.blinking ? `${state.color} blinking` : `${state.color} steady`,
   };
 }
 
 /**
- * Drawn HX-200 front panel showing the 6 indicator LEDs and optional photo bounding boxes.
+ * Drawn HX-200 front panel showing the 6 indicator LEDs and optional snapshot bounding boxes.
  */
 export function DeviceTwin({
   leds,
@@ -82,16 +82,15 @@ export function DeviceTwin({
   );
 
   return (
-    <section
-      aria-label="Device Twin"
-      className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs"
-    >
-      <div className="mb-3 flex items-center justify-between gap-2">
+    <section aria-label="Device Twin" className="space-y-3 p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Cpu className="h-4 w-4 text-teal-700" aria-hidden="true" />
-          <h3 className="text-sm font-semibold text-slate-900">Device Twin — {modelLabel}</h3>
+          <Cpu className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
+          <h3 className="text-xs font-bold uppercase tracking-wide text-[var(--ink-primary)]">
+            {modelLabel}
+          </h3>
         </div>
-        <div className="flex items-center gap-3 text-xs text-slate-600">
+        <div className="flex items-center gap-3 text-[11px] font-medium text-[var(--ink-secondary)]">
           <span className="inline-flex items-center gap-1">
             <CircleDashed className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
             Pending
@@ -103,42 +102,57 @@ export function DeviceTwin({
         </div>
       </div>
 
-      {/* Drawn HX-200 Front Panel */}
-      <div className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-4 text-slate-100">
-        <div className="mb-3 flex items-center justify-between border-b border-slate-800 pb-2">
+      <div className="rounded-xl border border-[var(--border-rail)] bg-[var(--bg-rail)] px-3.5 py-3.5 text-slate-100">
+        <div className="mb-3 flex items-center justify-between border-b border-[var(--border-rail)] pb-2">
           <span className="text-xs font-semibold tracking-wide text-slate-200">{modelLabel}</span>
-          <span className="rounded bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-slate-300">
+          <span className="rounded-md bg-[var(--bg-rail-elevated)] px-2 py-0.5 font-mono text-[11px] text-slate-300">
             GPON ONT
           </span>
         </div>
 
-        <div className="grid grid-cols-6 gap-2 text-center">
+        <ul className="grid grid-cols-3 gap-2.5 text-center sm:grid-cols-6">
           {LED_ORDER.map((name) => {
             const state = leds[name];
             const visual = getLedVisualClasses(state);
             return (
-              <div key={name} className="flex flex-col items-center gap-1.5">
+              <li key={name} className="flex flex-col items-center gap-1.5">
                 <span className={`text-[10px] tracking-tight ${visual.labelClass}`}>{name}</span>
-                <div
-                  role="status"
-                  aria-label={`${name} LED ${visual.statusText}`}
-                  className={`h-5 w-5 rounded-full transition-all ${visual.circleClass}`}
+                <span
+                  aria-hidden="true"
+                  className={`block h-5 w-5 rounded-full transition-colors ${visual.circleClass}`}
                 />
-                <span className="text-[10px] text-slate-400">{visual.statusText}</span>
-              </div>
+                <span className="text-[10px] leading-tight text-slate-300">
+                  {visual.statusText}
+                </span>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
 
-      {/* Analyzed Photo + Bounding Box Overlay */}
+      {facts.length > 0 && (
+        <div className="flex flex-wrap gap-1.5" aria-label="Observed hardware facts">
+          {facts.map((fact) => (
+            <span
+              key={`${fact.key}-${fact.value}`}
+              className="inline-flex items-center gap-1 rounded-md border border-[var(--border-hairline)] bg-white px-2 py-1 text-xs font-medium text-[var(--ink-primary)]"
+            >
+              <span className="text-[var(--ink-secondary)]">{fact.key}:</span>
+              <span className="font-mono font-semibold">{fact.value}</span>
+            </span>
+          ))}
+        </div>
+      )}
+
       {photoUrl ? (
-        <div className="mt-3">
-          <p className="mb-1.5 text-xs font-medium text-slate-700">Analyzed Photo</p>
-          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-950">
+        <div>
+          <p className="mb-1.5 text-xs font-semibold text-[var(--ink-primary)]">Analyzed Frame</p>
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-rail)]">
             <img
               src={photoUrl}
-              alt="Analyzed device"
+              alt="Analyzed device front panel"
+              width={320}
+              height={180}
               className="h-full w-full object-contain"
             />
             {factsWithBbox.length > 0 ? (
@@ -150,9 +164,11 @@ export function DeviceTwin({
                 {factsWithBbox.map((fact) => {
                   const [x, y, w, h] = fact.bbox;
                   const isRed = fact.value.includes('red');
-                  const stroke = isRed ? '#ef4444' : '#14b8a6';
+                  const stroke = isRed ? '#ef4444' : '#2563eb';
+                  const tagText = `${fact.key}: ${fact.value}`;
+                  const tagWidth = Math.min(200, Math.max(64, tagText.length * 5.4 + 10));
                   return (
-                    <g key={`${fact.key}-${fact.value}`}>
+                    <g key={tagText}>
                       <rect
                         x={x}
                         y={y}
@@ -166,7 +182,7 @@ export function DeviceTwin({
                       <rect
                         x={x}
                         y={Math.max(0, y - 14)}
-                        width={Math.max(54, fact.key.length * 6 + 10)}
+                        width={tagWidth}
                         height="13"
                         rx="2"
                         fill={stroke}
@@ -178,7 +194,7 @@ export function DeviceTwin({
                         fontWeight="700"
                         fill="#ffffff"
                       >
-                        {fact.key}: {fact.value}
+                        {tagText}
                       </text>
                     </g>
                   );

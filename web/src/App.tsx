@@ -9,7 +9,7 @@ import { WhatsApp } from './pages/WhatsApp';
 import { useAppStore } from './store/appStore';
 
 /**
- * Root application shell with navigation across the four Sahayak surfaces.
+ * Root application shell with persistent Obsidian navigation rail and workspace canvas.
  */
 export function App() {
   const fetchBootstrap = useAppStore((s) => s.fetchBootstrap);
@@ -20,16 +20,21 @@ export function App() {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-[#F6F4EF] text-[#15181C]">
+      <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)] lg:flex-row">
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <ShellHeader />
-        <Routes>
-          <Route path="/" element={<Navigate to="/call" replace />} />
-          <Route path="/call" element={<Call />} />
-          <Route path="/dev/photos" element={<DevPhotos />} />
-          <Route path="/whatsapp" element={<WhatsApp />} />
-          <Route path="/console" element={<Console />} />
-          <Route path="/studio" element={<Studio />} />
-        </Routes>
+        <div className="min-w-0 flex-1">
+          <Routes>
+            <Route path="/" element={<Navigate to="/call" replace />} />
+            <Route path="/call" element={<Call />} />
+            <Route path="/dev/photos" element={<DevPhotos />} />
+            <Route path="/whatsapp" element={<WhatsApp />} />
+            <Route path="/console" element={<Console />} />
+            <Route path="/studio" element={<Studio />} />
+          </Routes>
+        </div>
       </div>
     </BrowserRouter>
   );

@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, FileText, Layers, Rocket, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, FileText, Layers, Rocket, ShieldCheck } from 'lucide-react';
 import type { CoverageData, KbCard, StudioCompany, StudioDocument } from './types';
 
 interface PipelineStripProps {
@@ -9,7 +9,7 @@ interface PipelineStripProps {
 }
 
 /**
- * Five-stage knowledge pipeline strip with live document and card counts.
+ * Flush five-stage knowledge pipeline stepper integrated into the Studio header.
  */
 export function PipelineStrip({ documents, cards, coverage, company }: PipelineStripProps) {
   const extractedDocs = documents.filter((d) => d.status === 'extracted').length;
@@ -20,38 +20,35 @@ export function PipelineStrip({ documents, cards, coverage, company }: PipelineS
     {
       label: 'Ingest',
       count: `${documents.length} doc${documents.length === 1 ? '' : 's'}`,
-      detail: `${documents.reduce((acc, d) => acc + d.pages, 0)} total pages`,
+      detail: `${documents.reduce((acc, d) => acc + d.pages, 0)} pages`,
       done: documents.length > 0,
       icon: FileText,
     },
     {
       label: 'Extract',
-      count: `${extractedDocs}/${documents.length} extracted`,
-      detail: 'Tables & procedures parsed',
+      count: `${extractedDocs}/${documents.length}`,
+      detail: 'Tables & flows',
       done: extractedDocs === documents.length && documents.length > 0,
       icon: Layers,
     },
     {
       label: 'Structure',
       count: `${cards.length} cards`,
-      detail: '6 typed card schemas',
+      detail: '6 schemas',
       done: cards.length > 0,
       icon: CheckCircle2,
     },
     {
       label: 'Review',
       count: `${verifiedCards} verified · ${draftOrConflict} pending`,
-      detail:
-        coverage.openConflicts > 0
-          ? `${coverage.openConflicts} conflict open`
-          : '0 conflicts open',
+      detail: `${coverage.openConflicts} conflict${coverage.openConflicts === 1 ? '' : 's'}`,
       done: coverage.openConflicts === 0 && draftOrConflict === 0,
       icon: ShieldCheck,
     },
     {
       label: 'Publish',
       count: company.status === 'live' ? 'Live' : 'Draft',
-      detail: `${coverage.score}% coverage`,
+      detail: `${coverage.score}% score`,
       done: company.status === 'live',
       icon: Rocket,
     },
@@ -59,44 +56,42 @@ export function PipelineStrip({ documents, cards, coverage, company }: PipelineS
 
   return (
     <section
-      aria-label="Knowledge pipeline status"
-      className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs"
+      aria-label="Knowledge pipeline stages"
+      className="border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-6 py-3"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        {stages.map((stage, idx) => {
+      <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
+        {stages.map((stage) => {
           const Icon = stage.icon;
           return (
-            <div key={stage.label} className="flex flex-1 items-center gap-2 min-w-[160px]">
-              <div
-                className={`flex flex-1 items-center gap-2.5 rounded-lg border px-3 py-2.5 ${
-                  stage.done
-                    ? 'border-emerald-200 bg-emerald-50 text-emerald-950'
-                    : 'border-slate-200 bg-slate-50 text-slate-900'
+            <li
+              key={stage.label}
+              className={`flex items-center gap-2.5 rounded-lg border px-3 py-2 ${
+                stage.done
+                  ? 'border-emerald-200 bg-emerald-50/70 text-emerald-950'
+                  : 'border-[var(--border-hairline)] bg-white text-[var(--ink-primary)]'
+              }`}
+            >
+              <Icon
+                className={`h-4 w-4 shrink-0 ${
+                  stage.done ? 'text-emerald-700' : 'text-[var(--ink-secondary)]'
                 }`}
-              >
-                <Icon
-                  className={`h-4 w-4 shrink-0 ${
-                    stage.done ? 'text-emerald-700' : 'text-slate-600'
-                  }`}
-                  aria-hidden="true"
-                />
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-semibold uppercase tracking-wide">
-                      {stage.label}
-                    </span>
-                    <span className="text-xs font-medium text-slate-700">{stage.count}</span>
-                  </div>
-                  <p className="truncate text-xs text-slate-600">{stage.detail}</p>
+                aria-hidden="true"
+              />
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[11px] font-bold uppercase tracking-wider">
+                    {stage.label}
+                  </span>
+                  <span className="font-mono text-[11px] font-semibold tabular-nums text-[var(--ink-secondary)]">
+                    {stage.count}
+                  </span>
                 </div>
+                <p className="truncate text-[11px] text-[var(--ink-secondary)]">{stage.detail}</p>
               </div>
-              {idx < stages.length - 1 && (
-                <ArrowRight className="hidden h-4 w-4 shrink-0 text-slate-400 lg:block" aria-hidden="true" />
-              )}
-            </div>
+            </li>
           );
         })}
-      </div>
+      </ol>
     </section>
   );
 }

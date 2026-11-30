@@ -23,14 +23,14 @@ interface NarrationBarProps {
 }
 
 const STATE_BADGE_COLORS: Record<string, string> = {
-  SOLVED: 'bg-emerald-100 text-emerald-900 border-emerald-300',
-  ESCALATED: 'bg-red-100 text-red-900 border-red-300',
-  VISION_CONFIRM: 'bg-purple-100 text-purple-900 border-purple-300',
-  NEED_VISUAL: 'bg-amber-100 text-amber-900 border-amber-300',
+  SOLVED: 'border-emerald-300 bg-emerald-50 text-emerald-900',
+  ESCALATED: 'border-red-300 bg-red-50 text-red-900',
+  VISION_CONFIRM: 'border-violet-300 bg-violet-50 text-violet-900',
+  NEED_VISUAL: 'border-amber-300 bg-amber-50 text-amber-950',
 };
 
 /**
- * Plain-language narration bar with live state chip and rule-applied strip.
+ * Plain-language narration header with live state tag and guardrail notice.
  */
 export function NarrationBar({
   narration,
@@ -38,25 +38,30 @@ export function NarrationBar({
   lastRuleText,
   presenterMode,
 }: NarrationBarProps) {
-  const stateClasses = STATE_BADGE_COLORS[agentState] ?? 'bg-[#E8F3F3] text-[#0D5C63] border-[#B8D9DC]';
+  const stateClasses =
+    STATE_BADGE_COLORS[agentState] ??
+    'border-[var(--accent-primary-border)] bg-[var(--accent-primary-soft)] text-[var(--accent-primary-hover)]';
 
   return (
-    <div className="space-y-2.5 border-b border-[#E5E0D5] bg-[#FAF8F4] p-4">
+    <div className="space-y-2.5 border-b border-[var(--border-hairline)] bg-white px-4 py-3.5">
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[#535A63] uppercase">
-          <Sparkles className="h-3.5 w-3.5 text-[#0D5C63]" aria-hidden="true" />
-          <span>Glass Box</span>
+        <div className="flex items-center gap-1.5">
+          <Sparkles className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
+          <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink-secondary)]">
+            Glass Box Inspector
+          </h2>
         </div>
         <span
-          className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums ${stateClasses}`}
+          className={`rounded-md border px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums ${stateClasses}`}
         >
           {agentState}
         </span>
       </div>
 
       <p
-        className={`font-semibold leading-snug tracking-[-0.01em] text-[#15181C] ${
-          presenterMode ? 'text-lg' : 'text-[15px]'
+        aria-live="polite"
+        className={`font-semibold leading-snug tracking-[-0.01em] text-[var(--ink-primary)] ${
+          presenterMode ? 'text-lg' : 'text-[14px]'
         }`}
       >
         {narration || 'Waiting for conversation to begin…'}
@@ -65,7 +70,7 @@ export function NarrationBar({
       {lastRuleText && (
         <div
           role="status"
-          className={`flex items-center gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 font-medium text-amber-950 ${
+          className={`flex items-center gap-2 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1.5 font-medium text-amber-950 ${
             presenterMode ? 'text-sm' : 'text-xs'
           }`}
         >

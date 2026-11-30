@@ -1,4 +1,5 @@
-import { Camera, MessageSquarePlus, AlertTriangle } from 'lucide-react';
+import { useState } from 'react';
+import { AlertTriangle, Camera, ChevronDown, ChevronUp, MessageSquarePlus } from 'lucide-react';
 import { useAppStore } from '../store/appStore';
 
 interface DemoChipsProps {
@@ -90,7 +91,7 @@ const DEMO_PHOTOS: Array<{ id: string; label: string }> = [
 ];
 
 /**
- * Tappable suggested utterances, error-path chips, and demo photos when Demo mode is enabled.
+ * Compact, collapsible demo helper bar for utterances, snapshots, and guardrail paths.
  */
 export function DemoChips({
   agentState,
@@ -99,71 +100,120 @@ export function DemoChips({
   disabled = false,
 }: DemoChipsProps) {
   const { demoMode, activeCompanySlug } = useAppStore();
+  const [expanded, setExpanded] = useState(false);
+
   if (!demoMode) return null;
 
   const utterances = getSuggestedUtterances(activeCompanySlug, agentState);
 
   return (
-    <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs">
-      <div>
-        <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-          <MessageSquarePlus className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
-          <span>Demo Utterances</span>
+    <section
+      aria-label="Demo quick actions"
+      className="border-t border-[var(--border-hairline)] bg-white"
+    >
+      <div className="flex items-center justify-between px-4 py-2.5">
+        <div className="flex items-center gap-2">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--ink-secondary)]">
+            Demo Script Tray
+          </h2>
+          {!expanded && (
+            <div className="hidden flex-wrap items-center gap-1.5 sm:flex">
+              {utterances.slice(0, 2).map((chip) => (
+                <button
+                  key={chip.label}
+                  type="button"
+                  disabled={disabled}
+                  onClick={() => onSendText(chip.text, chip.confidence)}
+                  className="rounded-md border border-[var(--accent-primary-border)] bg-[var(--accent-primary-soft)] px-2 py-1 text-[11px] font-semibold text-[var(--accent-primary-hover)] transition-colors hover:bg-blue-100 disabled:opacity-50"
+                >
+                  {chip.label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
-        <div className="flex flex-wrap gap-1.5">
-          {utterances.map((chip) => (
-            <button
-              key={chip.label}
-              type="button"
-              disabled={disabled}
-              onClick={() => onSendText(chip.text, chip.confidence)}
-              className="rounded-lg border border-teal-200 bg-teal-50 px-2.5 py-1.5 text-xs font-medium text-teal-950 hover:bg-teal-100 disabled:opacity-50"
-            >
-              {chip.label}
-            </button>
-          ))}
-        </div>
+
+        <button
+          type="button"
+          aria-expanded={expanded}
+          onClick={() => setExpanded((v) => !v)}
+          className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-muted)]"
+        >
+          <span>{expanded ? 'Hide All' : 'All Demo Chips'}</span>
+          {expanded ? (
+            <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+          ) : (
+            <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+          )}
+        </button>
       </div>
 
-      <div>
-        <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-          <Camera className="h-3.5 w-3.5 text-purple-700" aria-hidden="true" />
-          <span>Demo Photos</span>
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {DEMO_PHOTOS.map((photo) => (
-            <button
-              key={photo.id}
-              type="button"
-              disabled={disabled}
-              onClick={() => onSendPhoto(photo.id)}
-              className="rounded-lg border border-purple-200 bg-purple-50 px-2.5 py-1.5 font-mono text-xs font-medium text-purple-950 hover:bg-purple-100 disabled:opacity-50"
-            >
-              {photo.label}
-            </button>
-          ))}
-        </div>
-      </div>
+      {expanded && (
+        <div className="max-h-56 space-y-3 overflow-y-auto overscroll-contain border-t border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-4 py-3">
+          <div>
+            <h3 className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-primary)]">
+              <MessageSquarePlus
+                className="h-3.5 w-3.5 text-[var(--accent-primary)]"
+                aria-hidden="true"
+              />
+              <span>Suggested Utterances</span>
+            </h3>
+            <div className="flex flex-wrap gap-1.5">
+              {utterances.map((chip) => (
+                <button
+                  key={chip.label}
+                  type="button"
+                  disabled={disabled}
+                  onClick={() => onSendText(chip.text, chip.confidence)}
+                  className="rounded-lg border border-[var(--accent-primary-border)] bg-[var(--accent-primary-soft)] px-2.5 py-1.5 text-left text-xs font-semibold text-[var(--accent-primary-hover)] transition-colors hover:bg-blue-100 disabled:opacity-50"
+                >
+                  {chip.label}
+                </button>
+              ))}
+            </div>
+          </div>
 
-      <div>
-        <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-          <AlertTriangle className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
-          <span>Error Paths</span>
+          <div>
+            <h3 className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-primary)]">
+              <Camera className="h-3.5 w-3.5 text-violet-700" aria-hidden="true" />
+              <span>Demo Snapshots</span>
+            </h3>
+            <div className="flex flex-wrap gap-1.5">
+              {DEMO_PHOTOS.map((photo) => (
+                <button
+                  key={photo.id}
+                  type="button"
+                  disabled={disabled}
+                  onClick={() => onSendPhoto(photo.id)}
+                  className="rounded-lg border border-violet-200 bg-violet-50 px-2.5 py-1.5 font-mono text-xs font-medium text-violet-950 transition-colors hover:bg-violet-100 disabled:opacity-50"
+                >
+                  {photo.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-primary)]">
+              <AlertTriangle className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
+              <span>Guardrail &amp; Error Paths</span>
+            </h3>
+            <div className="flex flex-wrap gap-1.5">
+              {ERROR_CHIPS.map((chip) => (
+                <button
+                  key={chip.label}
+                  type="button"
+                  disabled={disabled}
+                  onClick={() => onSendText(chip.text, chip.confidence)}
+                  className="rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs font-semibold text-amber-950 transition-colors hover:bg-amber-100 disabled:opacity-50"
+                >
+                  {chip.label}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
-        <div className="flex flex-wrap gap-1.5">
-          {ERROR_CHIPS.map((chip) => (
-            <button
-              key={chip.label}
-              type="button"
-              disabled={disabled}
-              onClick={() => onSendText(chip.text, chip.confidence)}
-              className="rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs font-medium text-amber-950 hover:bg-amber-100 disabled:opacity-50"
-            >
-              {chip.label}
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
+      )}
+    </section>
   );
 }

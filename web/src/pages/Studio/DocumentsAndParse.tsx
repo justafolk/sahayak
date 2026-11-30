@@ -53,9 +53,7 @@ export function DocumentsAndParse({
         cards?: KbCard[];
         count?: number;
       };
-      if (!res.ok) {
-        throw new Error(body.error ?? 'Failed to parse error table');
-      }
+      if (!res.ok) throw new Error(body.error ?? 'Failed to parse error table');
       const created = body.cards ?? [];
       setLastParsedCards(created);
       onParsed(created);
@@ -69,50 +67,59 @@ export function DocumentsAndParse({
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+      <section
+        aria-labelledby="source-docs-heading"
+        className="space-y-4 rounded-xl border border-[var(--border-hairline)] bg-white p-5"
+      >
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-base font-semibold text-slate-900">Source Documents</h2>
-          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+          <h2 id="source-docs-heading" className="text-base font-bold text-[var(--ink-primary)]">
+            Source Documents
+          </h2>
+          <span className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-2.5 py-0.5 font-mono text-xs font-medium tabular-nums text-[var(--ink-secondary)]">
             {documents.length} document{documents.length === 1 ? '' : 's'}
           </span>
         </div>
 
-        <ul className="space-y-2.5">
+        <ul className="divide-y divide-[var(--border-hairline)] overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)]">
           {documents.map((doc) => (
-            <li
-              key={doc.id}
-              className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5"
-            >
-              <div className="flex items-center gap-2.5 min-w-0">
-                <FileText className="h-4 w-4 shrink-0 text-teal-700" aria-hidden="true" />
+            <li key={doc.id} className="flex items-center justify-between gap-3 px-3.5 py-2.5">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <FileText
+                  className="h-4 w-4 shrink-0 text-[var(--accent-primary)]"
+                  aria-hidden="true"
+                />
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-slate-900">{doc.title}</p>
-                  <p className="text-xs text-slate-600">
+                  <p className="truncate text-sm font-semibold text-[var(--ink-primary)]">
+                    {doc.title}
+                  </p>
+                  <p className="text-xs tabular-nums text-[var(--ink-secondary)]">
                     {doc.kind} · {doc.pages} page{doc.pages === 1 ? '' : 's'}
                   </p>
                 </div>
               </div>
-              <span className="shrink-0 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-900">
+              <span className="shrink-0 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-900">
                 {doc.status}
               </span>
             </li>
           ))}
         </ul>
 
-        <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-4">
+        <div className="rounded-lg border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Upload className="h-4 w-4 text-slate-700" aria-hidden="true" />
-              <span className="text-sm font-medium text-slate-900">Free-form PDF Extraction</span>
+              <Upload className="h-4 w-4 text-[var(--ink-primary)]" aria-hidden="true" />
+              <span className="text-sm font-semibold text-[var(--ink-primary)]">
+                Free-form PDF Extraction
+              </span>
             </div>
             {!freeFormPdfEnabled && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-900">
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-950">
                 <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
                 Key not set. Add OPENROUTER_API_KEY to enable.
               </span>
             )}
           </div>
-          <p className="mt-1.5 text-xs text-slate-600">
+          <p className="mt-1.5 text-xs text-[var(--ink-secondary)]">
             Upload a full product manual PDF for LLM-assisted card extraction when an OpenRouter key
             is configured, or use Paste &amp; Parse on the right in keyless mode.
           </p>
@@ -121,16 +128,19 @@ export function DocumentsAndParse({
             accept=".pdf"
             disabled={!freeFormPdfEnabled}
             aria-label="Upload PDF manual"
-            className="mt-3 block w-full text-xs text-slate-600 file:mr-3 file:rounded-md file:border file:border-slate-300 file:bg-white file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-slate-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-3 block w-full text-xs text-[var(--ink-secondary)] file:mr-3 file:rounded-lg file:border file:border-[var(--border-hairline)] file:bg-white file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[var(--ink-primary)] disabled:cursor-not-allowed disabled:opacity-60"
           />
         </div>
       </section>
 
-      <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+      <section
+        aria-labelledby="paste-parse-heading"
+        className="space-y-4 rounded-xl border border-[var(--border-hairline)] bg-white p-5"
+      >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <ClipboardPaste className="h-4 w-4 text-teal-700" aria-hidden="true" />
-            <h2 className="text-base font-semibold text-slate-900">
+            <ClipboardPaste className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
+            <h2 id="paste-parse-heading" className="text-base font-bold text-[var(--ink-primary)]">
               Paste &amp; Parse Error Table
             </h2>
           </div>
@@ -138,38 +148,52 @@ export function DocumentsAndParse({
             <button
               type="button"
               onClick={() => setPasteText(SAMPLE_CSV)}
-              className="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-[var(--border-hairline)] bg-white px-2.5 py-1 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-subtle)]"
             >
               Load sample CSV
             </button>
             <button
               type="button"
               onClick={() => setPasteText(SAMPLE_MARKDOWN)}
-              className="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-[var(--border-hairline)] bg-white px-2.5 py-1 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-subtle)]"
             >
               Load sample Markdown
             </button>
           </div>
         </div>
 
-        <p className="text-xs text-slate-600">
+        <p className="text-xs text-[var(--ink-secondary)]">
           Paste any CSV or Markdown error-code table. Our rule-based parser extracts draft{' '}
-          <code className="rounded bg-slate-100 px-1 py-0.5 text-slate-800">error_code</code> cards
-          with <code className="rounded bg-slate-100 px-1 py-0.5 text-slate-800">pasted text, line N</code>{' '}
+          <code className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-1 py-0.5 text-[var(--ink-primary)]">
+            error_code
+          </code>{' '}
+          cards with{' '}
+          <code className="rounded-md border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-1 py-0.5 text-[var(--ink-primary)]">
+            pasted text, line N
+          </code>{' '}
           provenance — no LLM key required.
         </p>
 
-        <textarea
-          rows={7}
-          value={pasteText}
-          onChange={(e) => setPasteText(e.target.value)}
-          placeholder="Paste CSV or Markdown error code table here..."
-          aria-label="Paste CSV or Markdown error code table"
-          className="w-full rounded-lg border border-slate-300 bg-white p-3 font-mono text-xs text-slate-900 focus:border-teal-600 focus:outline-none"
-        />
+        <div>
+          <label htmlFor="studio-paste-table" className="sr-only">
+            Paste CSV or Markdown error code table
+          </label>
+          <textarea
+            id="studio-paste-table"
+            rows={7}
+            spellCheck={false}
+            value={pasteText}
+            onChange={(e) => setPasteText(e.target.value)}
+            placeholder="Paste CSV or Markdown error code table here…"
+            className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3 font-mono text-xs text-[var(--ink-primary)] focus:border-[var(--accent-primary)] focus:bg-white"
+          />
+        </div>
 
         {parseError && (
-          <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-900">
+          <div
+            role="alert"
+            className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-950"
+          >
             {parseError}
           </div>
         )}
@@ -179,9 +203,9 @@ export function DocumentsAndParse({
             type="button"
             disabled={parsing || !pasteText.trim()}
             onClick={() => void handleParse()}
-            className="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-primary-hover)] disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {parsing ? 'Parsing...' : 'Parse & Create Draft Cards'}
+            {parsing ? 'Parsing…' : 'Parse & Create Draft Cards'}
           </button>
           {pasteText.trim() && (
             <button
@@ -190,7 +214,7 @@ export function DocumentsAndParse({
                 setPasteText('');
                 setParseError(null);
               }}
-              className="text-xs font-medium text-slate-600 hover:text-slate-900"
+              className="text-xs font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
             >
               Clear
             </button>
@@ -198,14 +222,18 @@ export function DocumentsAndParse({
         </div>
 
         {lastParsedCards.length > 0 && (
-          <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3">
-            <p className="text-xs font-semibold text-emerald-950">
+          <div
+            role="status"
+            aria-live="polite"
+            className="rounded-lg border border-emerald-200 bg-emerald-50 p-3.5"
+          >
+            <p className="text-xs font-bold text-emerald-950">
               Created {lastParsedCards.length} draft card(s):
             </p>
             <ul className="mt-1.5 space-y-1">
               {lastParsedCards.map((c) => (
                 <li key={c.id} className="text-xs text-emerald-900">
-                  <span className="font-medium">{c.title}</span> —{' '}
+                  <span className="font-semibold">{c.title}</span> —{' '}
                   <span className="text-emerald-800">{String(c.fields.source ?? '')}</span>
                 </li>
               ))}
