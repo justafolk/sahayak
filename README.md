@@ -2,6 +2,9 @@
 
 **Sahayak** is a voice-first AI support platform for hardware and software companies in India. A company turns its manuals into a reviewable knowledge base (KB), and customers resolve common issues by _talking_ in their own language (`en`, `hi`, `mr`, and code-mixed `hinglish`)—with every agent thought, tool call, rule check, and KB citation visible live in the **Glass Box**. Hard cases escalate to humans with a full structured brief.
 
+<img width="1013" height="605" alt="image" src="https://github.com/user-attachments/assets/be4300f2-a00e-41e7-9838-06158640bd07" />
+
+
 > **Current Status:** Milestone 1 (Scaffold, Docker, SQLite schema & full seed for 3 companies, `/api/health`, `/api/status`, `/api/companies`, SSE trace bus, and React shell) is implemented. Milestones M2–M7 are tracked in [SAHAYAK_BUILD_PLAN.md](SAHAYAK_BUILD_PLAN.md).
 
 ---
